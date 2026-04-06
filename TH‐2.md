@@ -19,7 +19,7 @@ Cloud (like OCI) means you are renting resources from a provider who handles all
 * **Cost**: We only pay for the nights we stay. If we need 10 rooms for one night and 1 room for the next, you can change your booking instantly. This is called Scalability.
 
 
-Feature | On-Premises | Cloud   Computing
+Feature | On-Premises | Cloud
 -- | -- | --
 Cost   Structure | CapEx:   High upfront costs for hardware and setup. | OpEx: Pay-as-you-go;   monthly subscription or usage fees.
 Maintenance | You are   responsible for everything (cooling, power, repairs). | The provider   handles all hardware and infrastructure maintenance.
