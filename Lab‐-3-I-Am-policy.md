@@ -74,5 +74,6 @@ Adds an extra security rule that must be true for the access to be granted.
 ### 7.Click Create
 
 
+<img width="959" height="445" alt="image" src="https://github.com/user-attachments/assets/0771c29e-3a30-4c43-9dac-ed465c785c0e" />
 
 
