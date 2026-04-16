@@ -7,10 +7,12 @@ A Compartment is a logical container used to organize and isolate your cloud res
 ### 1. Navigate to Identity & Security:
 
 Log in to your OCI account. Open the Navigation Menu or burger menu (top-left corner ☰). Go to Identity & Security, then under Identity, click on Compartments.
+<img width="1894" height="508" alt="image" src="https://github.com/user-attachments/assets/33d0adc7-da92-438d-affc-938b4f1397ed" />
 
 ### 2. Initiate Creation:
 
 You will see a list of existing compartments, starting with the Root compartment. Click on the Create Compartment button.
+<img width="1909" height="376" alt="image" src="https://github.com/user-attachments/assets/523f3208-3357-4f6e-aea0-dcc20e869922" />
 
 ### 3. Fill in the Details:
 
@@ -26,6 +28,8 @@ In the form, enter the following:
 
 
 Click Create Compartment. The compartment will be created and shown in the list. It may take a few seconds to fully update everywhere.
+
+<img width="1918" height="709" alt="image" src="https://github.com/user-attachments/assets/0e35714c-a004-4d6b-8374-0eeef79eaa8a" />
 
 
 # Child Compartments:
@@ -66,6 +70,8 @@ Root (Tenancy) OR New Compartment
 ### Step 2: 
 
 Click the blue Create Compartment button.
+<img width="1810" height="345" alt="image" src="https://github.com/user-attachments/assets/c293f489-f57a-4cc0-89ce-81624bae4f19" />
+
 
 ### Step 3: 
 
@@ -78,6 +84,7 @@ Click the blue Create Compartment button.
       • If you select Root, it will be a main compartment 
 
       • If you select any existing compartment, it will become a Child Compartment 
+<img width="1918" height="741" alt="image" src="https://github.com/user-attachments/assets/13543337-ef99-45d4-b136-0b53d36c2915" />
 
 ### Step 4:
 
