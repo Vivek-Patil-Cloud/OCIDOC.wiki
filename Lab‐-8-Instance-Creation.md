@@ -109,25 +109,25 @@ Boot Volume (C drive in laptop/computer.)
 
 ### Step 6: Finalize
 
-1.Review Click Create.
+1. Review Click Create.
  
 <img width="456" height="1349" alt="image" src="https://github.com/user-attachments/assets/2533bb97-b4f9-474f-9e4f-542d72651c36" />
 
-2.The instance state will show PROVISIONING (orange icon).
+2. The instance state will show PROVISIONING (orange icon).
  
 <img width="975" height="446" alt="image" src="https://github.com/user-attachments/assets/c23a79eb-20e6-4632-8584-d4e8cbfa45e9" />
 
-3.Once it turns RUNNING (green icon), your instance is live!
+3. Once it turns RUNNING (green icon), your instance is live!
  
 <img width="975" height="444" alt="image" src="https://github.com/user-attachments/assets/ddd3509b-e20b-454b-a384-f62d347f3036" />
 
 ### Step 7: Log in in Server using Putty
 
-1.Change Private key using “putty key gen" from type=key to .ppk format. Load they key then select save private key.
+1. Change Private key using “putty key gen" from type=key to .ppk format. Load they key then select save private key.
  
 <img width="926" height="723" alt="image" src="https://github.com/user-attachments/assets/08feef94-ffc6-4279-a7bc-1d797d6c5ccb" />
 
-2.In session  give ip address or server and then in connection -> ssh -> auth -> Credentials -> browse private key for authentication then click Open.
+2. In session  give ip address or server and then in connection -> ssh -> auth -> Credentials -> browse private key for authentication then click Open.
  
 <img width="704" height="689" alt="image" src="https://github.com/user-attachments/assets/e422f48e-cd0a-4ff4-a303-b42f2a118739" />
 
