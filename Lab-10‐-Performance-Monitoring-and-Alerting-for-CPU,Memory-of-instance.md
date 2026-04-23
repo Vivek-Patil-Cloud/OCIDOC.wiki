@@ -2,6 +2,20 @@
 
 An Alarm continuously evaluates metrics (CPU, memory, network, etc.) over a time window and triggers when a defined threshold is breached.
 
+## Types of Use Cases
+
+### Alarm Use Cases (Performance Monitoring)
+
+CPU utilization high
+
+Memory usage spike
+
+Disk usage high
+
+Network traffic abnormal
+
+Focus: Health & Performance
+
 # Method 1: Create Alarm from Metrics (Quick Method)
 
 ## Step-by-Step
