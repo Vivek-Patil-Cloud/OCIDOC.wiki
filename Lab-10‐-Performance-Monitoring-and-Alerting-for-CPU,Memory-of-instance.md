@@ -1,3 +1,7 @@
+# Alarm (Monitoring Service)
+
+An Alarm continuously evaluates metrics (CPU, memory, network, etc.) over a time window and triggers when a defined threshold is breached.
+
 # Method 1: Create Alarm from Metrics (Quick Method)
 
 ## Step-by-Step
