@@ -272,17 +272,18 @@ Now we can see the logical volume is mounted.
  
 add in last line of fstab file “/dev/mapper/vg_u01-lv_u01 /u01 ext4 defaults,_netdev,nofail 0 2”
 
-/dev/mapper/vg_u01-lv_u01  /u01  ext4  defaults,_netdev,nofail 0 2
+         /dev/mapper/vg_u01-lv_u01  /u01  ext4  defaults,_netdev,nofail 0 2
 
 and
 
 
-:wq!
+     :wq!
 
 <img width="975" height="608" alt="image" src="https://github.com/user-attachments/assets/2da5e3c6-edd0-4489-b6d6-b4859807d77a" />
  
 ### To check mount is properly done or not
-        mount -a
+     
+           mount -a
 
 <img width="975" height="608" alt="image" src="https://github.com/user-attachments/assets/8326834b-4419-4713-bc3b-7ea6cdd76f62" />
  
