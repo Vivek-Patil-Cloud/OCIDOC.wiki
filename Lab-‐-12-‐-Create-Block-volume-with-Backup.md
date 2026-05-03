@@ -34,7 +34,7 @@ o	Specify the size in GB (e.g., 50 GB).
 <img width="974" height="720" alt="image" src="https://github.com/user-attachments/assets/7d39427a-9276-46dc-a372-eeed0509b4d5" />
 
 
-## Configure the Backup Policy
+Configure the Backup Policy
 
 There are two ways to handle backups in OCI: Policy-based (automated) or Manual.
 
