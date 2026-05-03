@@ -38,7 +38,7 @@ o	Specify the size in GB (e.g., 50 GB).
 
 There are two ways to handle backups in OCI: Policy-based (automated) or Manual.
 
-### Option A: Policy-Based Backups (Recommended)
+ Option A: Policy-Based Backups (Recommended)
 
 This is the most efficient way to ensure consistent protection.
 
