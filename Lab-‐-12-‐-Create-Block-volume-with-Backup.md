@@ -1,6 +1,6 @@
 # Step-By-Step Guide 
 
-## Login & Navigate
+## 1. Login & Navigate
 
 1.	Login to OCI Console 
 
@@ -75,7 +75,7 @@ If you have already created a volume and want a one-time backup:
 
 <img width="975" height="1335" alt="image" src="https://github.com/user-attachments/assets/55234f90-9733-40f3-8138-c7382c6996c4" />
 
-## Attach Block Volume to Instance
+## 2.  Attach Block Volume to Instance
 
 Option 1 : Attach Volume
 
@@ -126,7 +126,7 @@ Once the volume is "Available," you must attach it to your compute instance:
 <img width="974" height="958" alt="image" src="https://github.com/user-attachments/assets/2d73d924-3383-4599-a649-24536c2cc875" />
 
 
-## Connect inside Instance (Linux)
+## 3.  Connect inside Instance (Linux)
 
 Once the volume is "Available," you must attach it to your compute instance:
 
@@ -142,7 +142,7 @@ Copy the Attach Commands
 
 
 
-## Attach Block Volume via Putty
+## 4.  Attach Block Volume via Putty
 
  1. Log in to your instance via SSH in Putty.
 
