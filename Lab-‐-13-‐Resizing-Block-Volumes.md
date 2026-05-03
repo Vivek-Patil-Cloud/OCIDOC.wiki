@@ -3,19 +3,19 @@
 
 ## Step 1: Increase Size in OCI Console
 
-### 1.	Go to OCI Console → Block Volumes
+ 1.	Go to OCI Console → Block Volumes
 
 <img width="974" height="382" alt="image" src="https://github.com/user-attachments/assets/39e9063a-624c-4146-8a02-dc5d2cecb0f1" />
 
-### 2.	Select your Block Volume 
+ 2.	Select your Block Volume 
 
-### 3.	Click Edit 
+ 3.	Click Edit 
 
 <img width="973" height="300" alt="image" src="https://github.com/user-attachments/assets/3200bcb2-b420-4811-9566-5570d1818f4c" />
 
-### 4.	Enter the new size (GB) 
+4.	Enter the new size (GB) 
 
-### 5.	Click Save Changes 
+5.	Click Save Changes 
 
 <img width="975" height="450" alt="image" src="https://github.com/user-attachments/assets/f71f74b2-b6ff-4c9c-9897-f3aadf3f5b32" />
 
@@ -30,19 +30,19 @@ We will receive a rescan commands that needs to be run in PuTTY to increase the 
 
 Before running the rescan, verify the current size of the block volume to establish a baseline.
 
-### Check current disk size:
+Check current disk size:
 
       Lsblk
 
 <img width="975" height="294" alt="image" src="https://github.com/user-attachments/assets/9f1dc3bd-2415-4067-a005-3ab344e94828" />
 
-### To check the current size of the specific disk we want to increase
+ To check the current size of the specific disk we want to increase
 
        lsblk -ap /dev/sdb | head -2
 
 <img width="975" height="113" alt="image" src="https://github.com/user-attachments/assets/97c46d69-2826-4f62-abd8-bb5a589f2688" />
 
-### Run rescan commands:
+ Run rescan commands:
 
 Now, run the rescan commands (modified for your specific disk or as per requirement, e.g., sdb):
 
@@ -52,13 +52,13 @@ Now, run the rescan commands (modified for your specific disk or as per requirem
 
 <img width="975" height="274" alt="image" src="https://github.com/user-attachments/assets/35f67ce7-9ca8-405b-be56-c10340490137" />
 
-### Verify disk size updated:
+ Verify disk size updated:
 
        lsblk
 
 <img width="975" height="291" alt="image" src="https://github.com/user-attachments/assets/53f3df05-3452-4225-b43c-b6e5d63a3e47" />
 
-### Check the specific disk (e.g., /dev/sdb):
+Check the specific disk (e.g., /dev/sdb):
 
         lsblk -ap /dev/sdb | head -2
 
@@ -83,7 +83,7 @@ At this stage, the output will likely show the partition size is still the origi
 
 <img width="975" height="180" alt="image" src="https://github.com/user-attachments/assets/99f17d39-d9d3-4706-801b-63c3134f06f3" />
 
-### Verify partition:
+Verify partition:
 
 Now size of the partition is increased
 
@@ -91,7 +91,7 @@ Now size of the partition is increased
 
 <img width="974" height="211" alt="image" src="https://github.com/user-attachments/assets/53f90cbf-a248-41d6-b67a-ffeeed0bb6c7" />
 
-### Run lsblk to verify
+Run lsblk to verify
 
       lsblk
 
@@ -167,14 +167,14 @@ But df –h still shows the old value
 
 Without this, df -h will still show old size.
 
-### For EXT4:
+For EXT4:
 
         resize2fs /dev/mapper/vg_u01-lv_u01
 
 <img width="975" height="187" alt="image" src="https://github.com/user-attachments/assets/62b73404-0068-4510-b09e-2f21e3d6b47e" />
 
 
-### For XFS (if applicable):
+For XFS (if applicable):
 
           xfs_growfs <mount_point>
 
