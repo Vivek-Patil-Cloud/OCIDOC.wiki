@@ -4,7 +4,7 @@ An Alarm continuously evaluates metrics (CPU, memory, network, etc.) over a time
 
 ## Types of Use Cases
 
-### Alarm Use Cases (Performance Monitoring)
+Alarm Use Cases (Performance Monitoring)
 
 CPU utilization high
 
@@ -20,7 +20,8 @@ Focus: Health & Performance
 
 ## Step-by-Step
 
-### Step 1:
+Step 1:
+
 •	Go to: 
 
    o	Compute → Instances 
@@ -41,7 +42,7 @@ Focus: Health & Performance
  
 <img width="974" height="534" alt="image" src="https://github.com/user-attachments/assets/e78bceab-4bf4-4a00-9775-dd2bfcd50ea6" />
 
-### Step 2: Create Alarm
+Step 2: Create Alarm
 
 Define Alarm:
 
@@ -65,7 +66,7 @@ OCI will automatically fill:
 
 Saves time and avoids mistakes
  
-### Step 3: Set Condition
+Step 3: Set Condition
 
 •	Condition: 
 
@@ -81,7 +82,7 @@ Saves time and avoids mistakes
 <img width="974" height="266" alt="image" src="https://github.com/user-attachments/assets/24ab05b3-1769-451d-9e71-f846ff64eeaf" />
 
 
-### Step 4: Attach Notification
+ Step 4: Attach Notification
 
 •	Destination service  Notification
 
@@ -112,7 +113,7 @@ This method gives full control
 
 ## Steps-
 
-### Step 1:
+ Step 1:
 
 •	Go to: 
 
@@ -124,13 +125,13 @@ Observability & Management → Alarm Definitions
  
 
 
-### Step 2:
+ Step 2:
 
 •	Click Create Alarm  
 
 <img width="973" height="316" alt="image" src="https://github.com/user-attachments/assets/66e9f404-7eff-4b5e-a378-3b810e45f965" />
 
-### Step 3: Basic Info
+ Step 3: Basic Info
 
 •	Name: 
 
@@ -138,7 +139,7 @@ Observability & Management → Alarm Definitions
 
 <img width="974" height="297" alt="image" src="https://github.com/user-attachments/assets/37f568bc-a66e-4689-afe5-6e5fa132f117" />
 
-### Step 4: Configure Metric Description and Dimension
+Step 4: Configure Metric Description and Dimension
 
 1. Metric Description :
 
@@ -163,7 +164,7 @@ Observability & Management → Alarm Definitions
 
 <img width="1920" height="329" alt="image" src="https://github.com/user-attachments/assets/3006eacc-dbcd-423c-af00-86c068e3c70b" />
 
-### Step 5: Set Trigger Condition
+Step 5: Set Trigger Condition
 
 •	CpuUtilization > 80 
 
@@ -173,7 +174,7 @@ Observability & Management → Alarm Definitions
 <img width="974" height="266" alt="image" src="https://github.com/user-attachments/assets/9a2cb81c-9e5b-4bd1-94be-bdeb1e697c90" />
 
 
-### Step 6: Notification
+ Step 6: Notification
 
 •	Destination service  Notification
 
