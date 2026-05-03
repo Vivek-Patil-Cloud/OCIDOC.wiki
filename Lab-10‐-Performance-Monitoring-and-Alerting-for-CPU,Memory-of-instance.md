@@ -18,13 +18,11 @@ Focus: Health & Performance
 
 # Method 1: Create Alarm from Metrics (Quick Method)
 
-## Step-by-Step
+## Step-by-Step guide
 
 Step 1:
 
-•	Go to: 
-
-   o	Compute → Instances 
+•	Go to: 	Compute → Instances 
 
 •	Click your instance 
 
@@ -115,9 +113,7 @@ This method gives full control
 
  Step 1:
 
-•	Go to: 
-
-o	☰ Menu →
+•	Go to:  ☰ Menu →
 
 Observability & Management → Alarm Definitions 
 
