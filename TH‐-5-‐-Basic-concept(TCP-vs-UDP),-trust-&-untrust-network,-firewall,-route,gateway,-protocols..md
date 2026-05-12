@@ -134,7 +134,7 @@ A firewall controls network traffic and protects resources from unauthorized acc
 
 **Here are the primary ways firewalls are implemented in OCI:**
 
-## 1. Security Lists (Subnet-Level)
+**1. Security Lists (Subnet-Level)**
 
 This is the most common form of "firewall" in OCI. A Security List provides a set of ingress (incoming) and egress (outgoing) security rules that 
 apply to all resources in a specific Subnet.
@@ -144,7 +144,7 @@ apply to all resources in a specific Subnet.
 •	Stateful by Default: If you allow traffic in on port 80, the security list automatically allows the response back out without needing a 
 specific egress rule.
 
-### 1. Ingress Rules (Inbound)
+**A. Ingress Rules (Inbound)**
 
 Ingress rules control incoming traffic.
 
@@ -155,7 +155,7 @@ Ingress rules control incoming traffic.
 •	**Example**: To host a website, you must create an ingress rule allowing traffic on Port 80 (HTTP) or Port 443 (HTTPS) from the source 
 0.0.0.0/0 (the entire internet).
 
-### 2. Egress Rules (Outbound)
+**B. Egress Rules (Outbound)**
 
 Egress rules control outgoing traffic.
 
@@ -176,7 +176,7 @@ Ingress | Entering your   server | 22 (SSH),   3389 (RDP), 80 (HTTP)
 Egress | Leaving your   server | 443   (Updates), 53 (DNS), 3306 (Database)
 
 
-### 3. Stateful vs. Stateless Rules
+**C. Stateful vs. Stateless Rules**
 
 This is a critical distinction in OCI that affects how ingress and egress work together.
 
@@ -201,7 +201,7 @@ different subnets.
 
 For advanced security, OCI offers a managed Network Firewall service. This is a much more powerful, deep-packet inspection (DPI) firewall based on Palo Alto Networks technology.
 
-**Features: **
+**Features:**
 
 •	URL filtering 
 
@@ -238,20 +238,19 @@ Without routes, our data packets are like drivers without a map—they won't kno
 Routes are managed using a Route Table.
 
 
-What is a Route Table?
+**What is a Route Table?**
 
 A Route Table is a set of rules that controls traffic direction inside a VCN.
 
-Each rule contains:
+**Each rule contains:**
 
 •	Destination CIDR block 
 
 
 •	Target Gateway 
 
-Purpose of Route Table
 
-Route tables help:
+**Route tables help:**
 
 •	Connect instances to internet 
 
@@ -261,7 +260,7 @@ Route tables help:
 
 •	Control traffic flow inside OCI 
 
-Without proper routes:
+**Without proper routes:**
 
 •	Traffic cannot reach destination 
 
@@ -269,21 +268,21 @@ Without proper routes:
 
 
 
-Default Route Table
+**Default Route Table**
 
 When VCN is created OCI automatically creates a default route table 
 
-Initially:
+**Initially:**
 
 •	It may contain no route rules 
 
 •	Admin adds rules manually
 
-Types of Route Table
+**Types of Route Table**
 
-1. Public Route Table
+**1. Public Route Table**
 
-Used for:
+**Used for:**
 
 •	Bastion server 
 
@@ -291,7 +290,7 @@ Used for:
 
 •	Public applications 
 
-Typical Route:
+**Typical Route:**
 
 
 
@@ -301,22 +300,22 @@ Destination | Target
 
 
 
-This gives:
+**This gives:**
 
 • Incoming internet access
 
 • Outgoing internet access
 
 
-2. Private Route Table
+**2. Private Route Table**
 
-Used for:
+**Used for:**
 
 •	Database servers 
 
 •	Internal applications 
 
-Typical Route:
+**Typical Route:**
 
 
 Destination | Target
@@ -325,18 +324,18 @@ Destination | Target
 
 
 
-This gives:
+**This gives:**
 
 • Outbound internet access
 
 • No inbound internet access
 
 
-4. Route Rule
+**Route Rule**
 
 A Route Rule is an individual entry inside a route table.
 
-Component of Route Rule.
+**Component of Route Rule.**
 
 
 Component | Meaning
@@ -347,7 +346,7 @@ Target   Gateway | Where traffic   goes
 
 
 
-Example of Route Rule
+**Example of Route Rule**
 
 Public Subnet Internet Access
 
@@ -358,16 +357,16 @@ Destination | Target
 
 
 
-Meaning:
+**Meaning:**
 •	Send all internet traffic to Internet Gateway. 
 
 
 
-Gateways in OCI 
+# Gateways
 
 A Gateway is like a door or path that helps network traffic move from your VCN to another network or service.
 
-Gateways are attached to a VCN and work together with:
+**Gateways are attached to a VCN and work together with:**
 
 •	Route Tables 
 
@@ -379,10 +378,10 @@ They control how traffic enters or leaves the VCN.
 
 
 
-Why Gateways are Important in OCI:
+**Why Gateways are Important in OCI:**
 
 
-A gateway helps:
+**A gateway helps:**
 
 •	Access the internet 
 
@@ -398,24 +397,23 @@ Without gateways, network traffic cannot move outside the VCN.
 
 
 
-Think like this:
+**Think like this:**
 
 VCN → Gateway → Other Network/Internet
 
-Types of Gateways 
+## Types of Gateways
 
-
-1. Internet Gateway (IGW)
+## 1. Internet Gateway (IGW)
 
 Internet Gateway allows a compute instance to use the public internet.
 
-Main Purpose
+**Main Purpose**
 
 •	Enable inbound and outbound internet connectivity 
 
 •	Used for public-facing resources 
 
-Example
+**Example**
 
 •	Web servers 
 
@@ -423,9 +421,9 @@ Example
 
 •	Bastion hosts 
 
-Requirements
+**Requirements**
 
-To access internet:
+**To access internet:**
 
 1.	Instance must have public IP 
 
@@ -437,7 +435,7 @@ o	Target: Internet Gateway
 
 3.	Security rules must allow traffic 
 
-Important Points
+**Important Points**
 
 •	Supports inbound + outbound traffic 
 
@@ -447,20 +445,20 @@ Important Points
 
 •	Security Lists/NSGs control access 
 
-2. NAT Gateway(Network Address Translation)
+## 2. NAT Gateway(Network Address Translation)
 
 NAT Gateway allows private servers to access the internet without making them public.
 
-Main Purpose
+**Main Purpose**
 
 •	Outbound internet only 
 
 
 •	No inbound internet traffic allowed 
 
-Example
+**Example**
 
-Private servers needing:
+**Private servers needing:**
 
 •	OS updates 
 
@@ -468,7 +466,7 @@ Private servers needing:
 
 •	API access 
 
-Requirements
+**Requirements**
 
 1.	Instance in private subnet 
 
@@ -480,7 +478,7 @@ o	Destination: 0.0.0.0/0
 
 o	Target: NAT Gateway 
 
-Important Points
+**Important Points**
 
 •	More secure than Internet Gateway 
 
@@ -488,13 +486,13 @@ Important Points
 
 •	Commonly used in production environments 
 
-3. Service Gateway
+## 3. Service Gateway
 
 Service Gateway allows private access to OCI services.
 
 OCI Services Accessible
 
-Examples:
+**Examples:**
 
 •	Object Storage 
 
@@ -502,11 +500,11 @@ Examples:
 
 •	OCI APIs 
 
-Main Purpose
+**Main Purpose**
 
 Traffic stays inside Oracle network.
 
-Benefits
+**Benefits**
 
 •	More secure 
 
@@ -516,11 +514,11 @@ Benefits
 
 •	No NAT required 
 
-Example
+**Example**
 
 A private compute instance accessing Object Storage.
 
-Important Points
+**Important Points**
 
 •	Used for OCI internal services only 
 
@@ -528,7 +526,7 @@ Important Points
 
 •	Often used with Object Storage backups 
 
-4. Dynamic Routing Gateway (DRG)
+## 4. Dynamic Routing Gateway (DRG)
 
 
 
@@ -540,11 +538,11 @@ A DRG is a virtual router used to connect:
 
 •	OCI ↔ Remote VCNs 
 
-Main Purpose
+**Main Purpose**
 
 Hybrid cloud connectivity.
 
-Used With
+**Used With**
 
 •	IPSec VPN 
 
@@ -552,11 +550,11 @@ Used With
 
 •	Remote Peering 
 
-Example
+**Example**
 
 Company data center connected to OCI.
 
-Important Points
+**Important Points**
 
 •	Private communication 
 
@@ -564,23 +562,23 @@ Important Points
 
 •	Supports dynamic routing 
 
-5. Local Peering Gateway (LPG)
+## 5. Local Peering Gateway (LPG)
 
 
 
 LPG connects two VCNs in the same OCI region.
 
-Main Purpose
+**Main Purpose**
 
 Private communication between VCNs.
 
-Example
+**Example**
 
 •	Production VCN ↔ Database VCN 
 
 •	Shared services VCN 
 
-Features
+**Features**
 
 •	Private IP communication 
 
@@ -588,7 +586,7 @@ Features
 
 •	Low latency 
 
-Important Points
+**Important Points**
 
 •	Same region only 
 
@@ -605,11 +603,11 @@ Dynamic   Routing Gateway (DRG) | Connect   on-premises or other networks
 Local Peering   Gateway (LPG) | Connect VCNs   in same region
 
 
-
+# Protocol
 
 In OCI networking, a protocol is a set of rules that tells devices how to communicate with each other over a network.
 
-Protocols decide:
+**Protocols decide:**
 
 •	How data is sent 
 
@@ -623,7 +621,7 @@ Think of protocols like a language used between computers.
 
 
 
-Why Protocols are Important in OCI
+**Why Protocols are Important in OCI**
 
 Protocols are used in almost every OCI networking component:
 
@@ -643,7 +641,7 @@ Protocols are used in almost every OCI networking component:
 
 Without protocols, OCI resources like compute instances cannot communicate properly.
 
-1. Fundamental Networking Protocols
+**1. Fundamental Networking Protocols**
 
 Within an OCI Virtual Cloud Network (VCN), the most common protocols used are part of the Internet Protocol Suite (TCP/IP).
 
@@ -673,7 +671,7 @@ o	Path MTU Discovery: Uses ICMP Type 3 Code 4 to determine the largest packet si
 
 
 
-2. Protocol Configuration in Security Rules
+**2. Protocol Configuration in Security Rules**
 
 When you define a security rule in OCI, you must specify the protocol. OCI uses standard protocol numbers assigned by IANA:
 
