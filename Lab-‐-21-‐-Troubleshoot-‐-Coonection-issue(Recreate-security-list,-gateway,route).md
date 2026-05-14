@@ -92,29 +92,29 @@ While attempting to connect to the instance, the connection request failed due t
 
 ### Step 1: Open Networking
 
-Go to:
+**Go to:**
 
 
-OCI Console → Networking → Virtual Cloud Networks (VCN)
+**OCI Console → Networking → Virtual Cloud Networks (VCN)**
 
-Select your VCN.
+**Select your VCN.**
 
 
 
 
 <img width="975" height="333" alt="image" src="https://github.com/user-attachments/assets/e7ce6f24-8998-4661-83a2-5fe0ddd7960a" />
 
-Step 2: Open Security Lists
+### Step 2: Open Security Lists
 
-Inside VCN:
+**Inside VCN:**
 
-•	Click Security Lists 
+**•	Click Security Lists**
 
-•	Select existing Security List 
+**•	Select existing Security List**
 
-A: Verify Ingress Rules
+**A: Verify Ingress Rules**
 
-Required Rules Example
+**Required Rules Example**
 
 Source CIDR | Protocol | Port
 -- | -- | --
@@ -122,9 +122,9 @@ Source CIDR | Protocol | Port
 0.0.0.0/0 | TCP | 80 (HTTP)
 0.0.0.0/0 | TCP | 443 (HTTPS)
 
-B: Verify Egress Rules
+**B: Verify Egress Rules**
 
-Usually allow all outbound traffic:
+**Usually allow all outbound traffic:**
 
 
 Destination | Protocol
@@ -132,61 +132,61 @@ Destination | Protocol
 0.0.0.0/0 | All
 
 
-Step 3: Recreate Security List
+### Step 3: Recreate Security List
 
 Sometimes rules become incorrect or corrupted.
 
-Steps
+**Steps:**
 
-Create New Security List
+**Create New Security List**
 
-Go to:
+**Go to:**
 
-•	VCN → Security Lists 
+**•	VCN → Security Lists**
 
-•	Click Create Security List 
+**•	Click Create Security List**
 
 <img width="975" height="356" alt="image" src="https://github.com/user-attachments/assets/35d8afab-8ed1-4c09-a89b-000b1757e74d" />
 
-Provide:
+**Provide:**
 
-•	Name
+**•	Name**
 
-•	Select compartment
+**•	Select compartment**
 
-Allow rule for  ingress
+**Allow rule for  ingress**
 
-Click Anther ingress rule
+**Click Anther ingress rule**
 
-Then give:
+**Then give:**
 
-•	Source type
+**•	Source type**
 
-•	Source CIDR
+**•	Source CIDR**
 
-•	IP Protocol
+**•	IP Protocol**
 
-•	Source Port Range
+**•	Source Port Range**
 
-•	Destination Port range
+**•	Destination Port range**
 
-•	Description
+**•	Description**
 
-Allow rule for egress
+**Allow rule for egress**
 
-Click on Another Egress Rule
+**Click on Another Egress Rule**
 
-Then give:
+**Then give:**
 
-•	Destination type
+**•	Destination type**
 
-•	Destination CIDR
+**•	Destination CIDR**
 
-•	IP Protocol
+**•	IP Protocol**
 
-•	Description
+**•	Description**
 
-Then click create security list 
+**Then click create security list** 
 
 <img width="975" height="1134" alt="image" src="https://github.com/user-attachments/assets/ac1d595a-027b-4f14-8406-c86dd7bb3651" />
 
@@ -194,23 +194,23 @@ Then click create security list
 
 <img width="975" height="376" alt="image" src="https://github.com/user-attachments/assets/4c5b6b17-fcdd-4cc9-8167-b4b45e9fcf30" />
 
-Attach New Security List to Subnet
+### Step 4 : Attach New Security List to Subnet
 
-Go to:
+**Go to:**
 
-•	Subnets 
+**•	Subnets**
 
-•	Select subnet 
+**•	Select subnet**
 
 <img width="973" height="374" alt="image" src="https://github.com/user-attachments/assets/ff86f8de-703d-47cf-87f5-8352362a29ff" />
 
-•	Add Security List
+**•	Add Security List**
 
 <img width="973" height="306" alt="image" src="https://github.com/user-attachments/assets/94936a1e-24cf-425b-bcef-ffd17a0018eb" />
 
 
 
-•	Replace old security list with new one 
+**•	Replace old security list with new one** 
 
 <img width="973" height="371" alt="image" src="https://github.com/user-attachments/assets/ffe7e81c-4cf8-4efc-b13d-609339d87f39" />
 
@@ -220,39 +220,41 @@ Go to:
 
 
 
-7. Troubleshooting Gateway
+## Troubleshooting Gateway
 
 Internet Gateway Check
+
+## Step 1:
 
 Go to:
 
 VCN → Internet Gateways
 
-Verify:
+**Verify:**
 
-•	Gateway exists 
+**•	Gateway exists**
 
-•	Status = Available 
+**•	Status = Available**
 
-•	Enabled = Yes 
+**•	Enabled = Yes**
 
 
 
-8. Recreate Internet Gateway
+### Step 2: Recreate Internet Gateway
 
-Steps
+**Steps**
 
 Delete Old Gateway (Optional)
 
 Only if faulty and unused.
 
-Create New Gateway
+**Create New Gateway**
 
-Go to:
+**Go to:**
 
-•	VCN → Gateways → Internet Gateways
+**•	VCN → Gateways → Internet Gateways**
 
-•	Click Create Internet Gateway 
+**•	Click Create Internet Gateway**
 
 
 
@@ -260,40 +262,40 @@ Go to:
 
 
 
-Provide:
+**Provide:**
 
-•	Name 
+**•	Name**
 
-•	Select compartment
+**•	Select compartment**
 
 
 
-Click Create.
+**Click Create.**
 
 <img width="973" height="373" alt="image" src="https://github.com/user-attachments/assets/f628fd5b-4f60-4919-b3d2-c29c68bbfd37" />
 
 <img width="975" height="243" alt="image" src="https://github.com/user-attachments/assets/7e82777d-6b4f-4800-b0a5-4ca514f64bdd" />
 
-9. Troubleshooting Route Table
+## Troubleshooting Route Table
 
-Verify Route Rules
+### Step 1:Verify Route Rules
 
-Go to:
+**Go to:**
 
-VCN → Route Tables
+**VCN → Route Tables**
 
-Open route table attached to subnet.
+**Open route table attached to subnet.**
 
 
 
-Required Public Route Rule
+**Required Public Route Rule**
 
 Destination CIDR | Target
 -- | --
 0.0.0.0/0 | Internet Gateway
 
 
-For Private Subnet
+**For Private Subnet**
 
 
 Destination CIDR | Target
@@ -303,75 +305,75 @@ Destination CIDR | Target
 
 
 
-10. Recreate Route Table
+### Step 2: Recreate Route Table
 
-Steps
+**Steps**
 
-Create New Route Table
+**Create New Route Table**
 
-Go to:
+**Go to:**
 
-•	VCN → Route Tables 
+**•	VCN → Route Tables**
 
-•	Click Create Route Table 
+**•	Click Create Route Table**
 
 
 
 <img width="974" height="349" alt="image" src="https://github.com/user-attachments/assets/d7bdf114-0df6-463b-8164-c4d93d7243a9" />
 
 
-Provide:
+**Provide:**
 
-•	Name
+**•	Name**
 
-•	Select Compartment
+**•	Select Compartment**
 
-Click Another Route Rule
+**Click Another Route Rule**
 
-Select target type 
+**Select target type **
 
-•	Dynamic Routing Gateway
+**•	Dynamic Routing Gateway**
 
-•	Internet Gateway (we select this)
+**•	Internet Gateway (we select this)**
 
-•	Local Peering Gateway
+**•	Local Peering Gateway**
 
-•	NAT Gateway
+**•	NAT Gateway**
 
-•	Private IP
+**•	Private IP**
 
-•	Service Gateway
+**•	Service Gateway**
 
-Destination CIDR Block
+**Destination CIDR Block**
 
-Target Internet Gateway Compartment
+**Target Internet Gateway Compartment**
 
-Target Internet Gateway
+**Target Internet Gateway**
 
-Description 
+**Description **
 
-Click Create
+**Click Create**
 
 <img width="975" height="1134" alt="image" src="https://github.com/user-attachments/assets/e23ef372-f7ed-48ca-80e8-61519321c9cf" />
 
 <img width="975" height="401" alt="image" src="https://github.com/user-attachments/assets/fff042b9-fb57-4c93-b415-8240629cefd5" />
 
-Attach Route Table to Subnet
+### Step 3 : Attach Route Table to Subnet
 
-Go to:
+**Go to:**
 
-•	Subnet 
+**•	Subnet**
 
-•	Edit 
+**•	Edit**
 
 <img width="974" height="351" alt="image" src="https://github.com/user-attachments/assets/8820ab35-5ff5-4cbf-838a-fdc17db21394" />
 
-•	Select new Route Table 
+**•	Select new Route Table**
 
-•	Save changes
+**•	Save changes**
 
 <img width="974" height="460" alt="image" src="https://github.com/user-attachments/assets/8283de09-3e3d-4ee4-a545-7bda3aaf3966" />
 
-After correcting the networking configurations, the compute instance became accessible successfully through SSH using PuTTY. The connectivity issue was resolved by recreating and properly configuring the Security List, Gateway, and Route Table components in OCI.
+**After correcting the networking configurations, the compute instance became accessible successfully through SSH using PuTTY. The connectivity issue was resolved by recreating and properly configuring the Security List, Gateway, and Route Table components in OCI.**
 
 <img width="975" height="550" alt="image" src="https://github.com/user-attachments/assets/93f8cdef-5c28-430f-8be6-fd196b42f5c3" />
