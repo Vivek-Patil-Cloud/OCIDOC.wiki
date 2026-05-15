@@ -160,17 +160,17 @@ Sometimes rules become incorrect or corrupted.
 
 **Then give:**
 
-**•	Source type**
+•	Source type
 
-**•	Source CIDR**
+•	Source CIDR
 
-**•	IP Protocol**
+•	IP Protocol
 
-**•	Source Port Range**
+•	Source Port Range
 
-**•	Destination Port range**
+•	Destination Port range
 
-**•	Description**
+•	Description
 
 **Allow rule for egress**
 
@@ -178,13 +178,13 @@ Sometimes rules become incorrect or corrupted.
 
 **Then give:**
 
-**•	Destination type**
+•	Destination type
 
-**•	Destination CIDR**
+•	Destination CIDR
 
-**•	IP Protocol**
+•	IP Protocol
 
-**•	Description**
+•	Description
 
 **Then click create security list** 
 
@@ -324,33 +324,33 @@ Destination CIDR | Target
 
 **Provide:**
 
-**•	Name**
+•	Name
 
-**•	Select Compartment**
+•	Select Compartment
 
 **Click Another Route Rule**
 
 **Select target type **
 
-**•	Dynamic Routing Gateway**
+•	Dynamic Routing Gateway
 
-**•	Internet Gateway (we select this)**
+•	Internet Gateway (we select this)
 
-**•	Local Peering Gateway**
+•	Local Peering Gateway
 
-**•	NAT Gateway**
+•	NAT Gateway
 
-**•	Private IP**
+•	Private IP
 
-**•	Service Gateway**
+•	Service Gateway
 
-**Destination CIDR Block**
+Destination CIDR Block
 
-**Target Internet Gateway Compartment**
+Target Internet Gateway Compartment
 
-**Target Internet Gateway**
+Target Internet Gateway
 
-**Description **
+Description
 
 **Click Create**
 
