@@ -156,7 +156,7 @@ Sometimes rules become incorrect or corrupted.
 
 **Allow rule for  ingress**
 
-**Click Anther ingress rule**
+**Click Another ingress rule**
 
 **Then give:**
 
