@@ -1,4 +1,4 @@
-# Troubleshoot - Coonection issue(Recreate security list, gateway,route)
+# Troubleshoot - Connection issue(Recreate security list, gateway,route)
 
 In OCI, connection problems usually happen because of incorrect networking configuration.
 
