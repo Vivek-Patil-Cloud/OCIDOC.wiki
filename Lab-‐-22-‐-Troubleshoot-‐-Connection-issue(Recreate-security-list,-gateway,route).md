@@ -87,3 +87,4 @@ While attempting to connect to the instance, the connection request failed due t
 6.	Test Connectivity 
 
 7.	Recreate faulty component if needed
+
