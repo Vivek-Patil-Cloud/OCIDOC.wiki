@@ -1,90 +1,197 @@
 # Troubleshoot - Connection issue(Recreate security list, gateway,route)
 
-In OCI, connection problems usually happen because of incorrect networking configuration.
+## Troubleshooting Security List 
 
-**The most common causes are:**
+**Step-by-Step Troubleshooting****
 
-•	Wrong Security List 
+### Step 1:
 
-•	Missing or incorrect Gateway 
+Navigate to:
 
-•	Wrong Route Table / Route Rule 
+**OCI Console → Networking → Virtual Cloud Networks (VCN)**
 
-•	Incorrect subnet configuration 
+### Step 2:
 
-•	Instance firewall blocking traffic 
+**Select compartment where we create the VCN**
 
-**This troubleshooting process helps restore connectivity by recreating:**
+Then **Select the VCN**
 
-1.	Security List 
+### Step 3:
 
-2.	Gateway 
+Inside VCN :
 
-3.	Route Table / Route Rules 
+**Go to subnet and select public subnet**
 
 
-**What is a Connection Issue in OCI?**
+Inside public subnet :
 
-A connection issue means:
+**Under Security section we will see Security list.**
 
-•	Instance cannot access internet 
-
-•	SSH connection fails 
-
-•	Ping not working 
-
-•	Website hosted on VM not opening 
-
-•	Private subnet cannot communicate 
-
-•	Outbound internet traffic blocked 
-
-**Example:**
-
-•	You created a VM instance but cannot SSH using PuTTY/OpenSSH. 
-
-•	Web server on port 80/443 is inaccessible.
-
-**Symptoms of Network Connection Problems**
+**Select Security List.** In our case it is **Default Security List.**
 
 
 
-Problem | Possible Cause
--- | --
-SSH timeout | Port 22 blocked
-Website not opening | Port 80/443 blocked
-No internet in VM | Missing IGW or route
-Private VM cannot update   packages | NAT Gateway missing
-Ping fails | ICMP blocked
+Inside security list: (in our case **default security list**)
+
+**Click on security rule**
+
+**Where we see ingress rule and egress rule**
 
 
-**Scenario: Troubleshooting SSH Connection Issue in OCI**
+### Step 4:
 
-A Linux compute instance was created in Oracle Cloud Infrastructure, but the server was not accessible through PuTTY using SSH.
-
-While attempting to connect to the instance, the connection request failed due to network configuration issues within the Virtual Cloud Network (VCN). The troubleshooting activity was performed to identify and resolve the connectivity problem.
+**For testing we need to delete this ingress rule**
 
 
-<img width="975" height="162" alt="image" src="https://github.com/user-attachments/assets/bb5997e3-b14a-45dc-bdfb-2c237156722e" />
+**After we delete putty connection will immediately inactive.** 
+
+**To delete rule click on 3 dots ( … ) and remove the rule**
 
 
-<img width="975" height="556" alt="image" src="https://github.com/user-attachments/assets/cdd974a2-f056-4e57-b3cb-15787070eacf" />
+**Putty connection is inactive now**
 
-**Troubleshooting Approach**
 
-**Follow this order:**
+### Step 5:
 
-1.	Check VCN 
+**Now we need to recreate the rule to establish the ssh connection.**
 
-2.	Verify Subnet 
+**Click on add rule in ingress rule**
 
-3.	Check Security List 
+Then add the rule
 
-4.	Verify Route Table 
+Field	Value
 
-5.	Verify Gateway 
+**Source CIDR	0.0.0.0/0**
 
-6.	Test Connectivity 
+**IP Protocol	TCP**
 
-7.	Recreate faulty component if needed
+**Destination Port	22**
 
+
+
+
+**Now try connecting again using PuTTY. Its reconnected now.**
+
+
+## Troubleshooting Route Table
+
+**Step-by-Step Troubleshooting**
+
+### Steps:
+
+Inside VCN
+
+Navigate to:
+
+**public subnet  → Route Table**
+
+
+
+Inside **route table:** (In our case **default route table**)
+
+
+
+
+**Click on route rule**
+
+**Where we route rule**
+
+
+**For testing we need to remove route rule**
+
+**After deleting this route rule internet connectivity will stop and putty connection become inactive**
+
+**To delete rule click on … (3 dots) and remove the rule**
+
+**Putty connection is inactive now**
+
+
+## Troubleshooting Internet Gateway
+
+### Step 1:
+
+Navigate to:
+
+**HUB_NETWORK → Gateways → Internet Gateways**
+
+
+### Step 2:
+
+**For testing we need to delete the Internet Gateway**
+
+**Click on 3 dots (…) and Terminate Internet Gateway**
+
+
+
+**Putty connection is inactive now**
+
+
+
+**Now we have to reconnect the server to internet.**
+
+**So we have to create route rule but if we try to make a route rule, we cannot make it without an internet gateway. So first of all, we have to 
+create an internet gateway and then add it to the route rule.**
+
+### Step 1:
+
+Navigate to:
+
+**VCN → Gateways → Internet Gateway → Create Internet Gateway**
+
+Step 2:
+
+**Give name**
+
+**Select compartment**
+
+**Click Create Internet Gateway**
+
+
+**Internet gateway is created successfully**
+
+Step 3:
+
+**Add internet gateway to route table**
+
+Navigate to:
+
+**VCN → Routing  → Route Tables**
+
+**Then select route table** (in our case our **route table is default route table**)
+
+
+Inside **route table**
+
+**Click on route rule**
+
+**Then click add route rule**
+
+
+Add:
+
+**Select target type**
+
+• Dynamic Routing Gateway
+
+• Internet Gateway (we select this)
+
+• Local Peering Gateway
+
+• NAT Gateway
+
+• Private IP
+
+• Service Gateway
+
+
+**Destination CIDR Block**
+
+**Target Internet Gateway Compartment**
+
+**Target Internet Gateway**
+
+**Description**
+
+**Click add route rule**
+
+**After adding the Route Rule to the Route table, our internet connection has been successfully established. The server became accessible successfully through SSH using PuTTY.**
