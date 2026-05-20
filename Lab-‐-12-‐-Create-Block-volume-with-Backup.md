@@ -260,6 +260,7 @@ Mount  file system (etx4/xfs)
        
          mount –t ext4 /dev/mapper/vg_u01-lv_u01 /u01
 
+
 <img width="975" height="76" alt="image" src="https://github.com/user-attachments/assets/4fe1c395-5796-495d-a1bb-8b17fbe88979" />
  
 Now we can see the logical volume is mounted.
