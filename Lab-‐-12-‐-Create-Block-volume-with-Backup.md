@@ -199,13 +199,13 @@ select default and type "w"
 
 2.  Create a Physical Volume
 
-       pvcreate /dev/sdb1
+            pvcreate /dev/sdb1
 
 <img width="974" height="86" alt="image" src="https://github.com/user-attachments/assets/99092720-906e-4f3f-9abe-cbba661f955e" />
 
  To display the physical volume created
 
-        pvdisplay /dev/sdb1
+         pvdisplay /dev/sdb1
 
 <img width="974" height="333" alt="image" src="https://github.com/user-attachments/assets/7f1e61e7-ccb6-48c0-a2b1-55c4a41f9223" />
 
