@@ -32,13 +32,17 @@ Before running the rescan, verify the current size of the block volume to establ
 
 Check current disk size:
 
-      Lsblk
+```
+Lsblk
+```
 
 <img width="975" height="294" alt="image" src="https://github.com/user-attachments/assets/9f1dc3bd-2415-4067-a005-3ab344e94828" />
 
  To check the current size of the specific disk we want to increase
 
-       lsblk -ap /dev/sdb | head -2
+```
+lsblk -ap /dev/sdb | head -2
+```
 
 <img width="975" height="113" alt="image" src="https://github.com/user-attachments/assets/97c46d69-2826-4f62-abd8-bb5a589f2688" />
 
@@ -46,9 +50,14 @@ Check current disk size:
 
 Now, run the rescan commands (modified for your specific disk or as per requirement, e.g., sdb):
 
-       sudo dd iflag=direct if=/dev/sdb of=/dev/null count=1
+```
+sudo dd iflag=direct if=/dev/sdb of=/dev/null count=1
+```
 
-       echo "1" | sudo tee /sys/class/block/sdb/device/rescan
+
+```
+echo "1" | sudo tee /sys/class/block/sdb/device/rescan
+```
 
 <img width="975" height="274" alt="image" src="https://github.com/user-attachments/assets/35f67ce7-9ca8-405b-be56-c10340490137" />
 
