@@ -116,7 +116,7 @@ In OCI Vault:
 
 This is homogeneous symmetric encryption.
 
-**Advantages**
+### **Advantages**
 
 **1. Simpler Architecture**
 
@@ -135,7 +135,7 @@ Supported almost everywhere.
 Less complexity in integrations.
 
 
-**Disadvantages**
+### **Disadvantages**
 
 
 **1. Single Algorithm Dependency**
@@ -296,7 +296,7 @@ Cloud providers like:
 
 use heterogeneous encryption internally.
 
-**Advantages**
+### **Advantages**
 
 **1. Stronger Security Layers**
 
@@ -322,7 +322,7 @@ Used in:
 
 •	Military 
 
-**Disadvantages**
+### **Disadvantages**
 
 **1. Complex Architecture**
 
@@ -336,7 +336,7 @@ Needs advanced infrastructure.
 
 Multiple encryption operations.
 
-**Major Difference**
+## **Major Difference**
 
 
 Feature | Homogeneous | Heterogeneous
