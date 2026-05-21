@@ -153,7 +153,7 @@ Click Assign
 <img width="975" height="453" alt="image" src="https://github.com/user-attachments/assets/fcc0f9c7-3913-4a0a-8489-b38bbe7e727a" />
 
 
-**Our Key is Assign to Boot Volume**
+**Our Key is Assign successfully to Boot Volume**
  
 <img width="974" height="883" alt="image" src="https://github.com/user-attachments/assets/6fba8485-c5d1-42a4-a811-07afd40e61dd" />
 
