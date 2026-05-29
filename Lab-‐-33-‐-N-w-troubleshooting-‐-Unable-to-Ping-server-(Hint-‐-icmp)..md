@@ -89,7 +89,7 @@ Allow only required traffic
 **Click create**
 
  
-<img width="973" height="378" alt="image" src="https://github.com/user-attachments/assets/c688b238-5344-40b2-a031-7c359cc10cff" />
+<img width="973" alt="image" src="https://github.com/user-attachments/assets/c688b238-5344-40b2-a031-7c359cc10cff" />
 
 
 
