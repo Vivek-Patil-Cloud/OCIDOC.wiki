@@ -130,7 +130,7 @@ Allow only required traffic
 
 **After removing the default rule, we lost SSH connection.**
  
-<img width="619" height="592" alt="image" src="https://github.com/user-attachments/assets/f3e690a6-60b4-471d-8bc7-a8d4f0eb7821" />
+<img width="391" height="286" alt="image" src="https://github.com/user-attachments/assets/83d4520a-0ac3-429d-99c5-eaf583b2e983" />
 
 
 **To establish the ssh connection we have to add the rule in security list**
@@ -154,14 +154,13 @@ Allow only required traffic
 **Click add ingress rule**
 
  
-<img width="975" height="368" alt="image" src="https://github.com/user-attachments/assets/707f1e3b-5353-497a-83da-369ccd0efa42" />
+<img width="949" height="360" alt="image" src="https://github.com/user-attachments/assets/869ee130-86c0-4e5d-beeb-bc463aabbd9c" />
 
 
 **Our SSH connection establish successfully**
 
  
-<img width="620" height="589" alt="image" src="https://github.com/user-attachments/assets/22bb5e34-e790-42ec-9854-ee1abfcf6f2e" />
-
+<img width="390" height="289" alt="image" src="https://github.com/user-attachments/assets/edd05e2d-9568-4164-9cbc-6a8ad8c3f467" />
 
 
 
@@ -170,7 +169,7 @@ Allow only required traffic
 **Here our ping is not working**
 
  
-<img width="938" height="635" alt="image" src="https://github.com/user-attachments/assets/869791da-8a6b-4c33-a99a-e34ebf8464ea" />
+<img width="389" height="287" alt="image" src="https://github.com/user-attachments/assets/d15d0dae-5443-4d01-bdb9-75dcad9bf569" />
 
 
 
@@ -196,7 +195,6 @@ Allow only required traffic
 **Ping is working now**
 
  
-<img width="973" height="617" alt="image" src="https://github.com/user-attachments/assets/5af4e467-0792-4a3f-83f5-a118933600a1" />
-
+<img width="572" height="390" alt="image" src="https://github.com/user-attachments/assets/bac2c9e8-da3b-4852-9600-c7f3e39976a6" />
 
 
