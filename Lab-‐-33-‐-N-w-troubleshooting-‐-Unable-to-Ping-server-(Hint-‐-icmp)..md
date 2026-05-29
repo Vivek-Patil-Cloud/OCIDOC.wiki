@@ -74,7 +74,7 @@ Allow only required traffic
 
 **Click create Security List**
 
-<img width="974" height="351" alt="image" src="https://github.com/user-attachments/assets/e0e2af98-477c-4b53-906c-297417aa06c2" />
+<img width="974"  alt="image" src="https://github.com/user-attachments/assets/e0e2af98-477c-4b53-906c-297417aa06c2" />
 
  
 
