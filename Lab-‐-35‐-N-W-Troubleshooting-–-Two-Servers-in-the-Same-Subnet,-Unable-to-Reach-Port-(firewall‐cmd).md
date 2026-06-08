@@ -112,7 +112,7 @@ firewall-cmd --permanent --zone=public --add-port=80/tcp
 **Reload firewall:**
 
 ```
-firewall-cmd –reload
+firewall-cmd --reload
 ```
  
 <img width="704" height="119" alt="image" src="https://github.com/user-attachments/assets/a125e506-e7f8-4bfe-9f2c-724955123832" />
