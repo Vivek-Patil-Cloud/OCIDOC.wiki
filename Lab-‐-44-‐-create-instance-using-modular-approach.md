@@ -200,7 +200,11 @@ Configure the OCI Terraform provider by specifying the required authentication d
 Create the ```instance.tf``` file inside the dev folder.
 
 Use the module block to reference the reusable Terraform module located in the ```terraform_compute_template```  folder and provide the required input values for the Development environment.
-The module configuration includes:
+
+<img width="531" height="114" alt="image" src="https://github.com/user-attachments/assets/f14a74ca-fdad-4045-b1b0-c18cb5b37303" />
+
+
+**The module configuration includes:**
 
 •	Module source path 
 
@@ -212,7 +216,7 @@ The module configuration includes:
 
 •	Other environment-specific input values (if required) 
  
-<img width="531" height="114" alt="image" src="https://github.com/user-attachments/assets/f14a74ca-fdad-4045-b1b0-c18cb5b37303" />
+
 
 
 <img width="975" height="314" alt="image" src="https://github.com/user-attachments/assets/175c72c7-6fb3-4f54-bb33-273b959efa82" />
