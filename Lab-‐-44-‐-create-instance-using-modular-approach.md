@@ -353,7 +353,7 @@ The same procedure described for the Development environment can be followed to 
 
 The reusable Terraform module (terraform_compute_template) remains unchanged. Only the input values passed to the module need to be updated according to the target environment.
 
-The following code snippet demonstrates the module configuration for multiple environments.
+**The following code snippet demonstrates the module configuration for multiple environments.**
 
 ```
 module "dev_instance" {
