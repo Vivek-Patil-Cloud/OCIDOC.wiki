@@ -125,6 +125,19 @@ Configures the OCI Terraform provider by specifying the authentication details a
 •	Region
 
 
+```
+provider "oci" {
+    auth             = "APIKey"
+    tenancy_ocid     = "ocid1.tenancy.oc1..aaaaaaaasvoz3x7x2vccgtxgwu6gl62mtvagbiii527dk6mbvsuln5dg4ugq"
+    user_ocid        = "ocid1.user.oc1..aaaaaaaa6htn3bibtumc35mypf6ldcuhog2jg32ojascod2d2ra2ecqtguha"
+    fingerprint      = "5c:a9:e4:4b:73:2a:36:26:99:64:9f:dc:9e:1e:05:29"
+    private_key_path = "~/terraform_compartment_template/privkey.pem"
+    region           = "us-phoenix-1"
+}
+```
+
+
+
 <img width="523" height="247" alt="image" src="https://github.com/user-attachments/assets/a946f5ed-4ad8-4ad6-aa9a-7a5ecb95550f" />
 
 
@@ -150,6 +163,24 @@ Declares the input variables used throughout the Terraform configuration, making
 
 •	These variables will be referenced in the ```main.tf``` file to make the configuration reusable and configurable. 
 
+
+
+```
+variable "env_display_name" {
+    type = string
+    description = "The display name assigned to the compute instance."
+}
+
+variable "env_memory_in_gbs" {
+    type = string
+    description = "The amount of memory (in GB) allocated to the compute instance."
+}
+
+variable "env_ocpus" {
+    type = string
+    description = "The number of OCPUs allocated to the compute instance."
+}
+```
 
 <img width="523" height="247" alt="image" src="https://github.com/user-attachments/assets/e25844eb-290f-4108-b027-7fc870a2d9e4" />
 
