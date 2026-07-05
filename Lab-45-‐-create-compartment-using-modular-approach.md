@@ -16,6 +16,18 @@ Create the ```provider.tf```  file inside the terraform_compartment_template fol
 
 Configure the OCI Terraform provider by specifying the required authentication details, such as the tenancy OCID, user OCID, API key fingerprint, private key path, and region.
 
+```
+provider "oci" {
+    auth             = "APIKey"
+    tenancy_ocid     = "ocid1.tenancy.oc1..aaaaaaaasvoz3x7x2vccgtxgwu6gl62mtvagbiii527dk6mbvsuln5dg4ugq"
+    user_ocid        = "ocid1.user.oc1..aaaaaaaa6htn3bibtumc35mypf6ldcuhog2jg32ojascod2d2ra2ecqtguha"
+    fingerprint      = "5c:a9:e4:4b:73:2a:36:26:99:64:9f:dc:9e:1e:05:29"
+    private_key_path = "~/terraform_compartment_template/privkey.pem"
+    region           = "us-phoenix-1"
+}
+```
+
+
  
 <img width="477" height="179" alt="image" src="https://github.com/user-attachments/assets/67716a66-8abf-487c-80c4-67d750b3abfc" />
 
@@ -44,7 +56,30 @@ Create the ```variable.tf``` file inside the terraform_compartment_template fold
 
 Define the input variables required to create the compartment. These variables will be referenced in the ```main.tf``` file, making the Terraform module reusable and configurable.
  
- 
+
+```
+variable "parent_compartment_ocid" {
+  type        = string
+  description = "The OCID of the parent compartment where the new compartment will be created."
+}
+
+variable "compartment_name" {
+  type        = string
+  description = "The name assigned to the compartment."
+}
+
+variable "compartment_description" {
+  type        = string
+  description = "The description of the compartment."
+}
+
+variable "enable_delete" {
+  type        = bool
+  description = "Specifies whether the compartment can be deleted."
+}
+```
+
+
 <img width="476" height="179" alt="image" src="https://github.com/user-attachments/assets/e5c9bfd5-7560-4d97-a9bb-d56f35748d98" />
 
 <img width="975" height="471" alt="image" src="https://github.com/user-attachments/assets/ba73251a-90ee-48e3-802d-156a1a822b15" />
