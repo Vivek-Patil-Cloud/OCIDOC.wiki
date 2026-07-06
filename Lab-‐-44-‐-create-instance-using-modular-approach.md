@@ -392,8 +392,8 @@ module "dev_instance" {
   source = "../terraform_compute_template"
 
   env_display_name  = "dev_instance"
-  env_memory_in_gbs = 12
-  env_ocpus         = 1
+  env_memory_in_gbs = "12"
+  env_ocpus         = "1"
 }
 
 module "test_instance" {
@@ -401,8 +401,8 @@ module "test_instance" {
   source = "../terraform_compute_template"
 
   env_display_name  = "test_instance"
-  env_memory_in_gbs = 12
-  env_ocpus         = 1
+  env_memory_in_gbs = "12"
+  env_ocpus         = "1"
 }
 
 module "uat_instance" {
@@ -410,8 +410,8 @@ module "uat_instance" {
   source = "../terraform_compute_template"
 
   env_display_name  = "uat_instance"
-  env_memory_in_gbs = 12
-  env_ocpus         = 1
+  env_memory_in_gbs = "12"
+  env_ocpus         = "1"
 }
 
 module "prod_instance" {
@@ -419,8 +419,8 @@ module "prod_instance" {
   source = "../terraform_compute_template"
 
   env_display_name  = "prod_instance"
-  env_memory_in_gbs = 16
-  env_ocpus         = 2
+  env_memory_in_gbs = "16"
+  env_ocpus         = "2"
 }
 ```
 
