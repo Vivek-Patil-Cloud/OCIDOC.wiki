@@ -422,69 +422,57 @@ terraform_network_template/
 resource "oci_core_security_list" "amazon_security_list" {
 
   compartment_id = var.compartment_ocid
-
-  vcn_id = oci_core_vcn.generated_oci_core_vcn.id
-
-  display_name = var.security_list_name
-
-  defined_tags = var.defined_tags
+  vcn_id         = oci_core_vcn.generated_oci_core_vcn.id
+  display_name   = var.security_list_name
+  defined_tags   = var.defined_tags
 
   # ----------------------------------------------------------
-  # Ingress Rule - SSH from Hub VCN
+  # Dynamic Ingress Rules
   # ----------------------------------------------------------
 
-  ingress_security_rules {
+  dynamic "ingress_security_rules" {
 
-    protocol = "6"
+    for_each = var.ingress_rules
 
-    source = var.ssh_source_1
+    content {
 
-    source_type = "CIDR_BLOCK"
+      protocol    = ingress_security_rules.value.protocol
+      source       = ingress_security_rules.value.source
+      source_type  = ingress_security_rules.value.source_type
 
-    tcp_options {
+      tcp_options {
 
-      min = 22
-    
-      max = 22
+        min = ingress_security_rules.value.min_port
+        max = ingress_security_rules.value.max_port
+
+      }
 
     }
 
   }
 
   # ----------------------------------------------------------
-  # Ingress Rule - Allow Internal VCN Communication
+  # Dynamic Egress Rules
   # ----------------------------------------------------------
 
-  ingress_security_rules {
+  dynamic "egress_security_rules" {
 
-    protocol = "6"
+    for_each = var.egress_rules
 
-  source = var.ssh_source_2
+    content {
 
-  source_type = "CIDR_BLOCK"
+      protocol         = egress_security_rules.value.protocol
+      destination      = egress_security_rules.value.destination
+      destination_type = egress_security_rules.value.destination_type
 
-  tcp_options {
-    min = 22
-    max = 22
-  }
-
-}
-  # ----------------------------------------------------------
-  # Egress Rule - Allow All Outbound Traffic
-  # ----------------------------------------------------------
-
-  egress_security_rules {
-
-    protocol = "all"
-
-    destination = "0.0.0.0/0"
-
-    destination_type = "CIDR_BLOCK"
+    }
 
   }
 
 }
 ```
+
+**Note:** **Dynamic blocks** are used to create multiple **ingress** and **egress security rules** from Terraform variables. This improves module reusability and avoids hardcoding individual security rules.
 
 **route_table.tf** – Configure the OCI Route Table resource. 
 
@@ -542,6 +530,8 @@ The existing VCN variables remain unchanged.
 
 **Add the following variables.**
 
+The existing VCN variables remain unchanged. Add the following Security List, Route Table, and Subnet variables to the existing variable.tf file.
+
 ```
 // Newly Added Variables
 
@@ -555,18 +545,38 @@ variable "route_table_name" {
   type        = string
 }
 
-variable "ssh_source_1" {
-  description = "First SSH Source CIDR"
-  type        = string
+variable "ingress_rules" {
+  description = "List of ingress security rules"
+
+  type = list(object({
+    protocol    = string
+    source       = string
+    source_type  = string
+    min_port     = number
+    max_port     = number
+  }))
 }
 
-variable "ssh_source_2" {
-  description = "Second SSH Source CIDR"
-  type        = string
+variable "egress_rules" {
+  description = "List of egress security rules"
+
+  type = list(object({
+    protocol         = string
+    destination      = string
+    destination_type = string
+  }))
 }
 
 variable "subnets" {
   description = "Subnet Configuration"
+type = map(object({
+
+    display_name               = string
+    cidr_block                 = string
+    dns_label                  = string
+    prohibit_public_ip_on_vnic = bool
+
+  }))
 }
 ```
 
@@ -595,8 +605,8 @@ The following variables were added to support the **Security List, Route Table, 
 security_list_name = var.security_list_name
 route_table_name   = var.route_table_name
 
-ssh_source_1       = var.ssh_source_1
-ssh_source_2       = var.ssh_source_2
+ingress_rules = var.ingress_rules
+egress_rules  = var.egress_rules
 
 subnets            = var.subnets
 ```
@@ -608,6 +618,8 @@ Update the existing **network/variable.tf** file.
 The existing VCN variables remain unchanged.
 
 **Add the following variables.**
+
+The existing VCN variables remain unchanged. Add the following Security List, Route Table, and Subnet variables to the existing variable.tf file.
 
 ```
 // Newly Added Variables
@@ -622,18 +634,38 @@ variable "route_table_name" {
   type        = string
 }
 
-variable "ssh_source_1" {
-  description = "First SSH Source CIDR"
-  type        = string
+variable "ingress_rules" {
+  description = "List of ingress security rules"
+
+  type = list(object({
+    protocol    = string
+    source       = string
+    source_type  = string
+    min_port     = number
+    max_port     = number
+  }))
 }
 
-variable "ssh_source_2" {
-  description = "Second SSH Source CIDR"
-  type        = string
+variable "egress_rules" {
+  description = "List of egress security rules"
+
+  type = list(object({
+    protocol         = string
+    destination      = string
+    destination_type = string
+  }))
 }
 
 variable "subnets" {
   description = "Subnet Configuration"
+type = map(object({
+
+    display_name               = string
+    cidr_block                 = string
+    dns_label                  = string
+    prohibit_public_ip_on_vnic = bool
+
+  }))
 }
 ```
 
@@ -648,13 +680,34 @@ The existing VCN configuration remains unchanged.
 ```
 // Newly Added Configuration
 
-security_list_name = "amazon_sl"
-
 route_table_name = "amazon_rt"
 
-ssh_source_1 = "10.0.0.0/24"
+security_list_name = "amazon_sl"
 
-ssh_source_2 = "10.0.1.0/24"
+ingress_rules = [
+  {
+    protocol    = "6"
+    source      = "10.0.0.0/24"
+    source_type = "CIDR_BLOCK"
+    min_port    = 22
+    max_port    = 22
+  },
+  {
+    protocol    = "6"
+    source      = "10.0.1.0/24"
+    source_type = "CIDR_BLOCK"
+    min_port    = 22
+    max_port    = 22
+  }
+]
+
+egress_rules = [
+  {
+    protocol         = "all"
+    destination      = "0.0.0.0/0"
+    destination_type = "CIDR_BLOCK"
+  }
+]
 
 subnets = {
   app = {
@@ -704,6 +757,9 @@ Since new Terraform resources and variables have been added to the existing proj
 ```
 terraform init
 ```
+
+
+Terraform downloads the required providers and initializes the updated module configuration after adding the Security List, Route Table, and Subnet resources.
 
 ### Step 10: Review the Execution Plan
 
