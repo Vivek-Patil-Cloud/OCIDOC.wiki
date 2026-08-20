@@ -1,4 +1,4 @@
-#What is a Backup Policy?
+# What is a Backup Policy?
 
 A backup policy in OCI is a predefined rule set that automatically takes backups of Block Volumes at fixed intervals (daily, weekly, monthly) and 
 retains them for a defined period.
