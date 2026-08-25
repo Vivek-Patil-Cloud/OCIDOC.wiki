@@ -8,12 +8,17 @@ An IAM Policy is a set of instructions that grants specific Groups permission to
 Policy Statement is the actual line of code or text that grants permission. Every policy you create consists of one or more statements.
 OCI enforces a limit of 500 statements along any single compartment path.
 
-Example: ``**Allow group [group name] to [verb] [resource-type] in compartment [compartment name] where [condition] (Where is optional)**``
+Example: 
+```
+Allow group [group name] to [verb] [resource-type] in compartment [compartment name] where [condition] (Where is optional)
+```
 
-### Allow group [group name]:
+**Allow group [group name]:**
+
 Specifies the team of users who are receiving the permissions.
 
-### Verb:
+**Verb:**
+
 A Verb is a keyword used in a Policy to define the level of power a group has. There are four main verbs:
 
 •	Inspect: Can see that a resource exists.
@@ -31,15 +36,16 @@ Read | Limited | Includes Inspect   + the ability to see actual metadata and the
 Use | Functional | Includes Read   + the ability to work with existing resources. You can start/stop an   instance or attach a volume, but you typically cannot create new ones or   delete them.
 Manage | Administrative | Includes Use   + full control. This allows you to Create, Update, and Delete resources. This   is the highest level of access.
 
-### [resource-type]: 
+**[resource-type]:**
+
 
 Identifies the specific cloud service (like servers or databases) the group can access.
 
-### in compartment [compartment name]: 
+**in compartment [compartment name]:**
 
 Sets the logical boundary or folder where the group's power is limited.
 
-### where [condition]: 
+**where [condition]:**
 
 Adds an extra security rule that must be true for the access to be granted.
 
