@@ -326,7 +326,7 @@ Configure the following:
 Click **Next**.
 
 
-<img width="1919" height="3142" alt="image" src="https://github.com/user-attachments/assets/411563eb-0bc5-492a-883e-a89626eb6c61" />
+<img width="2050" height="3142" alt="image" src="https://github.com/user-attachments/assets/411563eb-0bc5-492a-883e-a89626eb6c61" />
 
 
 ### Step 2: Choose Backends
@@ -405,7 +405,7 @@ Select the appropriate option:
 Click **Next**.
 
 
-<img width="1914" height="3007" alt="image" src="https://github.com/user-attachments/assets/30d58f02-6e56-46c2-a42c-307fe683be50" />
+<img width="2050" height="3007" alt="image" src="https://github.com/user-attachments/assets/30d58f02-6e56-46c2-a42c-307fe683be50" />
 
 <img width="768" height="373" alt="load balancer 2 1" src="https://github.com/user-attachments/assets/367fdf85-3355-406a-bce2-d3b82ec621f3" />
 
@@ -440,7 +440,7 @@ If HTTP is being used:
 
 Click **Next**.
 
-<img width="1920" height="1603" alt="image" src="https://github.com/user-attachments/assets/8ad13911-eb0d-47ca-b939-2c05230b576b" />
+<img width="2050" height="1603" alt="image" src="https://github.com/user-attachments/assets/8ad13911-eb0d-47ca-b939-2c05230b576b" />
 
 
 ### Step 4: Manage Logging
@@ -473,7 +473,7 @@ Click **Next**.
 
 Click **Next**.
 
-<img width="1920" height="2081" alt="image" src="https://github.com/user-attachments/assets/99bd78e4-042b-400c-9a10-df30313a636a" />
+<img width="2050" height="2081" alt="image" src="https://github.com/user-attachments/assets/99bd78e4-042b-400c-9a10-df30313a636a" />
 
 
 ### Step 5: Review and Create
