@@ -326,7 +326,7 @@ Configure the following:
 Click **Next**.
 
 
-<img width="1920" height="3942" alt="Load-balancer- 1" src="https://github.com/user-attachments/assets/8ee54d66-483b-4d40-9359-b888f4589952" />
+<img width="1919" height="3142" alt="image" src="https://github.com/user-attachments/assets/411563eb-0bc5-492a-883e-a89626eb6c61" />
 
 
 ### Step 2: Choose Backends
@@ -405,7 +405,7 @@ Select the appropriate option:
 Click **Next**.
 
 
-<img width="1914" height="2980" alt="Load-balancer- 2" src="https://github.com/user-attachments/assets/2160a2a9-dc96-490f-bb32-ee3f9773a8a6" />
+<img width="1914" height="3007" alt="image" src="https://github.com/user-attachments/assets/30d58f02-6e56-46c2-a42c-307fe683be50" />
 
 <img width="768" height="373" alt="load balancer 2 1" src="https://github.com/user-attachments/assets/367fdf85-3355-406a-bce2-d3b82ec621f3" />
 
@@ -440,7 +440,7 @@ If HTTP is being used:
 
 Click **Next**.
 
-<img width="1910" height="1304" alt="Load-balancer- 3" src="https://github.com/user-attachments/assets/949039e2-0efa-46f2-b3c5-f8e4a57e80ad" />
+<img width="1920" height="1603" alt="image" src="https://github.com/user-attachments/assets/8ad13911-eb0d-47ca-b939-2c05230b576b" />
 
 
 ### Step 4: Manage Logging
@@ -473,7 +473,7 @@ Click **Next**.
 
 Click **Next**.
 
-<img width="1905" height="2079" alt="Load-balancer- 4" src="https://github.com/user-attachments/assets/924da1a3-8d41-4ce9-a2ee-e6bf36dc5da1" />
+<img width="1920" height="2081" alt="image" src="https://github.com/user-attachments/assets/99bd78e4-042b-400c-9a10-df30313a636a" />
 
 
 ### Step 5: Review and Create
