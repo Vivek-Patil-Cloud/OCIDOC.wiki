@@ -112,7 +112,7 @@ This confirms that the **web server and website are working locally.**
 
 <img width="959" height="503" alt="image" src="https://github.com/user-attachments/assets/7607d3b1-db12-48e3-bc88-f02c625c0c9e" />
 
-### Step 8: Configure OCI Security List
+### Step 8: Configure Security List
 
 Add an inbound rule to the **Security List associated with the Bastion Server's subnet:**
 
@@ -123,7 +123,7 @@ Source | Protocol | Destination   Port | Description
 -- | -- | -- | --
 0.0.0.0/0 | TCP | 80 | Allow HTTP   traffic from the Internet
 
-<img width="1833" height="1809" alt="hub sl" src="https://github.com/user-attachments/assets/4bd06724-2914-4269-8a91-9c44387545e8" />
+<img width="1833" height="954" alt="hub sl" src="https://github.com/user-attachments/assets/ad98d9e4-fd7f-47ab-a92c-55ec556bc46a" />
 
 
 
