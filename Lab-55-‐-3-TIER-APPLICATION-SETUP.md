@@ -1,18 +1,183 @@
+# 3-Tier Application Architecture 
+
+### Overview
+
+This lab demonstrates the implementation of a **3-Tier Application Architecture **.
+
+The application infrastructure is divided into three separate tiers:
+
+* **Web Tier** – Provides the public entry point through an OCI Load Balancer.
+
+* **Application Tier** – Hosts the application servers in a private subnet.
+
+* **Database Tier** – Hosts the database server in a separate private subnet.
+
+Each tier is isolated using dedicated **Subnets, Route Tables, and Security Lists**.
+
+The lab also demonstrates how to configure network routing, security rules, Load Balancer backend servers, health checks, and communication 
+between the Application and Database tiers.
+
+### Main OCI Components
+
+* Virtual Cloud Network (VCN)
+
+* Web Subnet
+
+* Application Subnet
+
+* Database Subnet
+
+* Route Tables
+
+* Security Lists
+
+* Internet Gateway
+
+* NAT Gateway
+
+* Load Balancer
+
+* Application Servers
+
+* Database Server
+
+
+
+### Architecture Overview
+
+The application environment follows a layered architecture where each tier has a specific responsibility.
+
+```
+                         INTERNET
+                            |
+                            ↓
+                  ┌──────────────────┐
+                  │  Web Tier        │
+                  │ Public Load      │
+                  │ Balancer         │
+                  └────────┬─────────┘
+                           |
+                           ↓
+                  ┌──────────────────┐
+                  │ Application Tier│
+                  │ Private Subnet   │
+                  │                  │
+                  │ App Server 1     │
+                  │ App Server 2     │
+                  └────────┬─────────┘
+                           |
+                           ↓
+                  ┌──────────────────┐
+                  │ Database Tier   │
+                  │ Private Subnet   │
+                  │                  │
+                  │ DB Server        │
+                  └──────────────────┘
+```
+
+### Architecture Flow
+
+The architecture follows a **Web → Application → Database** layered flow.
+
+**Web Tier**
+
+The **Public Load Balancer** acts as the entry point for users accessing the application.
+
+It receives incoming HTTP requests from the Internet and forwards the requests to the backend application servers.
+
+**Application Tier**
+
+The Application Tier contains the backend application servers.
+
+The servers are deployed in a **private subnet** and receive traffic from the Load Balancer.
+
+Multiple application servers can be configured as backend servers to provide traffic distribution and availability.
+
+**Database Tier**
+
+The Database Tier contains the database server in a **private subnet**.
+
+The database server accepts database connections from the Application Tier and is not directly exposed to the Internet.
+
+
+
+### Traffic Flow
+
+```
+                         INTERNET
+                            |
+                            | HTTP :80
+                            ↓
+                  ┌──────────────────┐
+                  │ Public Load      │
+                  │ Balancer         │
+                  └────────┬─────────┘
+                           |
+                           | HTTP :80
+                           ↓
+                 ┌─────────────────────┐
+                 │ Application Tier    │
+                 │                     │
+                 │ App Server 1        │
+                 │ App Server 2        │
+                 └─────────┬───────────┘
+                           |
+                           | TCP :1521
+                           ↓
+                 ┌─────────────────────┐
+                 │ Database Tier      │
+                 │                     │
+                 │ DB Server           │
+                 └─────────────────────┘
+
+```
+
+<img width="1536" height="1024" alt="ChatGPT Image Sep 5, 2026, 11_55_50 AM" src="https://github.com/user-attachments/assets/de557a2d-8f70-4f1c-bf89-25db549c27b6" />
+
+
+
+# Create Subnets with Dedicated Route Tables and Security Lists
+
+Create separate subnets for the **Application Tier, Load Balancer Tier, and Database Tier**, with a **dedicated Route Table and Security List** associated with each subnet.
+```
+amazon_app_pvt_subnet
+ ├── amazon_rt
+ └── amazon_sl
+
+amazon_web_subnet
+ ├── amazon_web_rt
+ └── amazon_web_sub_sl
+
+amazon_db_subnet
+ ├── amazon_db_rt
+ └── amazon_db_sub_sl
+```
+
+<img width="1833" height="1124" alt="subnets" src="https://github.com/user-attachments/assets/ad22495a-b558-449f-9017-06c57fad6cd5" />
+
+
+<img width="1836" height="1152" alt="route table" src="https://github.com/user-attachments/assets/6c3a853c-b2fc-4c15-95a8-7cdcdcf32e97" />
+
+
+
+<img width="1833" height="1140" alt="security list" src="https://github.com/user-attachments/assets/2f65865a-7562-46aa-a912-f419f066fd18" />
+
+
+
 # Phase 1: Step-by-step guide to Host Application in Public Server
 
-## Server Setup
 
-### Step 1 — Connect to the Server
+## Step 1 — Connect to the Server
 
 Connect to the server using **SSH**.
 
-### Step 2 — Install Apache Web Server
+## Step 2 — Install Apache Web Server
 
 ```
 yum install httpd -y
 ```
 
-### Step 3 — Start and Enable Apache
+## Step 3 — Start and Enable Apache
 
 ```
 systemctl start httpd
@@ -34,7 +199,7 @@ The status should show:
 <img width="959" height="474" alt="server start and enable" src="https://github.com/user-attachments/assets/b3675e2c-87b6-4be6-ba57-414ca709992f" />
 
 
-### Step 4 — Create the Website
+## Step 4 — Create the Website
 
 ```
  cd /var/www/html
@@ -50,7 +215,7 @@ The status should show:
 
 ```:wq!``` → Save and exit.
 
-### Step 5 — Allow HTTP Port 80 in OS Firewall
+## Step 5 — Allow HTTP Port 80 in OS Firewall
 **Start firewall service**
 
 ```
@@ -86,7 +251,7 @@ http should be listed.
 <img width="959" height="239" alt="firewall " src="https://github.com/user-attachments/assets/f6167558-0f73-43a7-88ef-d8b6c5cc4323" />
 
 
-### Step 6 — Verify Port 80
+## Step 6 — Verify Port 80
 
  ```
 ss -lntp | grep :80
@@ -98,7 +263,7 @@ Port 80 should be in the **LISTEN** state.
 <img width="958" height="101" alt="ss -lntp verification" src="https://github.com/user-attachments/assets/4a7216a7-82b7-4920-bdf8-10283bb2184d" />
 
 
-### Step 7 — Verify the Website Locally
+## Step 7 — Verify the Website Locally
 
 ```
 curl http://localhost
@@ -112,7 +277,7 @@ This confirms that the **web server and website are working locally.**
 
 <img width="959" height="503" alt="image" src="https://github.com/user-attachments/assets/7607d3b1-db12-48e3-bc88-f02c625c0c9e" />
 
-### Step 8: Configure Security List
+## Step 8: Configure Security List
 
 Add an inbound rule to the **Security List associated with the Bastion Server's subnet:**
 
@@ -127,7 +292,7 @@ Source | Protocol | Destination   Port | Description
 
 
 
-### Step 9: Verify Route Table
+## Step 9: Verify Route Table
 
 Ensure that the Route Table associated with the Bastion Server's subnet has a default route to the Internet Gateway:
 
@@ -142,7 +307,7 @@ Destination | Target   Type | Target
 <img width="1841" height="993" alt="hub rt" src="https://github.com/user-attachments/assets/ef524228-ebff-4785-b65d-46b2f3d2a0f6" />
 
 
-### Step 10: Final Website Verification
+## Step 10: Final Website Verification
 
 Open a web browser and enter the Bastion Server's Public IP:
 
@@ -478,57 +643,22 @@ Click **Next**.
 
 ### Step 5: Review and Create
 
-Review the complete configuration:
+Review the Load Balancer configuration, including:
 
-**Load Balancer**
-
-* Name 
-
-* Visibility 
-
-* Public/Reserved IP 
-
-* VCN 
+* Load Balancer details 
 
 * Web Subnet 
 
-* Bandwidth 
+* Backend Set and Backend Servers 
 
-* Security settings 
+* Health Check 
 
-**Backend Set**
+* Listener 
 
-* Load balancing policy 
+* Logging configuration 
 
-* Backend servers 
+If all configurations are correct, click **Submit / Create Load Balancer.**
 
-* Backend port 
-
-* Health check 
-
-* Session persistence 
-
-**Listener**
-
-* Protocol 
-
-* Port 
-
-* SSL/TLS configuration, if applicable 
-
-
-**Logging**
-
-* Error logs 
-
-* Access logs 
-
-* Request ID 
-
-If all configurations are correct, click:
-
-
-**Submit / Create Load Balancer**
 
 <img width="1920" height="4796" alt="Load-balancer-Oracle-review and create" src="https://github.com/user-attachments/assets/3267fd63-ce20-4506-848a-db46573ed122" />
 
