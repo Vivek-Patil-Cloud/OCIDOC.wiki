@@ -2,7 +2,7 @@
 
 ### Overview
 
-This lab demonstrates the implementation of a **3-Tier Application Architecture **.
+This lab demonstrates the implementation of a **3-Tier Application Architecture**.
 
 The application infrastructure is divided into three separate tiers:
 
