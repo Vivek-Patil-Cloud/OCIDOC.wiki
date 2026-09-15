@@ -13,15 +13,15 @@ It reviews resource usage and configuration and identifies opportunities for opt
 
 We use Cloud Advisor to:
 
-**Reduce unnecessary cloud costs** 
+* **Reduce unnecessary cloud costs** 
 
-**Improve resource performance** 
+* **Improve resource performance** 
 
-**Improve high availability** 
+* **Improve high availability** 
 
-Identify **underutilized resources** 
+* Identify **underutilized resources** 
 
-Optimize OCI resource utilization 
+* Optimize OCI resource utilization 
 
 
 ## 3. How does Cloud Advisor analyze resources?
