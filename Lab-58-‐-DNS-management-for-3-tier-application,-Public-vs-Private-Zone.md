@@ -282,21 +282,29 @@ separate cloud providers.
 
 ## 9. OCI Private DNS and Private View
 
-OCI provides **Private DNS** for internal DNS resolution within private networks such as VCNs.
+OCI **Private DNS** is used for **internal DNS resolution** within a VCN.
 
-A **Private View** is a collection of private DNS zones that can be associated with a VCN's DNS resolver.
+A **Private DNS** Zone stores DNS records for internal resources such as application and database servers.
+
+A **Private View** is a collection of **Private DNS Zones** used by the OCI DNS Resolver.
 
 **Example:**
 
 ```
-Private View
-     │
-     ├── internal.example.com
-     │
-     └── dev.example.com
+internal.example.com
+
+dev.example.com
 ```
 
 Private Views help organize and manage multiple private DNS namespaces.
+
+**Private Zone**
+
+<img width="1836" height="837" alt="image" src="https://github.com/user-attachments/assets/4e53a8cf-5c87-4bb9-bd64-78ae3c972ab6" />
+
+**Private View**
+
+<img width="1836" height="1090" alt="image" src="https://github.com/user-attachments/assets/f316d71f-66c7-479e-bb5d-446e467c6499" />
 
 
 ## 10. OCI Private DNS Resolver
@@ -304,6 +312,10 @@ Private Views help organize and manage multiple private DNS namespaces.
 An **OCI Private DNS Resolver** handles DNS requests from resources inside an OCI VCN.
 
 It helps private resources resolve internal hostnames and can also **forward DNS queries to external DNS servers** when required.
+
+
+<img width="1527" height="1155" alt="image" src="https://github.com/user-attachments/assets/37798119-b014-40b2-9ecc-dfbef0ff0132" />
+
 
 ### Internal DNS Resolution
 
@@ -348,9 +360,9 @@ db.internal.vivekpatil.co.in → 10.0.2.10
 
 ### External DNS Resolution
 
-**External DNS Resolution** is used when a resource inside the VCN needs to resolve a **public/external hostname**.**
+**External DNS Resolution** is used when a resource inside the VCN needs to resolve a **public/external hostname**.
 
-**For example:
+**For example:**
 
 ```
 Application Server
