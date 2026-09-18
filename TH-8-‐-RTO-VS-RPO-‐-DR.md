@@ -1,6 +1,6 @@
 # RTO vs RPO – DR
 
-**RTO (Recovery Time Objective)** and **RPO (Recovery Point Objective)**** are two important parameters used in **Disaster Recovery (DR)****** 
+**RTO (Recovery Time Objective)** and **RPO (Recovery Point Objective)** are two important parameters used in **Disaster Recovery (DR)** 
 planning. They help an organization define how quickly applications should be restored and how much data loss can be tolerated after a disaster.
 
 ## 1. RTO – Recovery Time Objective
