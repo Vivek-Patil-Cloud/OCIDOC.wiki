@@ -4,6 +4,8 @@
 
 A **Load Balancer** is a service that distributes incoming client traffic across multiple backend servers.
 
+For **Layer 7 load balancing**, the Load Balancer operates at the **Application Layer** and can handle application-level **HTTP/HTTPS traffic.**
+
 Instead of sending all requests to a single server, the Load Balancer receives the request and forwards it to an appropriate healthy backend 
 server.
 
