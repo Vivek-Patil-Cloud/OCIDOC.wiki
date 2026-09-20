@@ -886,7 +886,7 @@ Putting everything together:
           +------------+------------+
           |            |            |
           v            v            v
-      Server 1      Server 2      Server 2
+      Server 1      Server 2      Server 3
        Healthy       Healthy       Healthy
           |            |            |
           +------------+------------+
