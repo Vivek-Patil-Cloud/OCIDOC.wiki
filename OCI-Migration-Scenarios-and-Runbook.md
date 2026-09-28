@@ -1,85 +1,141 @@
 # OCI Migration Scenarios and Runbook
 
-Use this guide to move an application and its data into a new OCI location. It follows the way a company migration is usually run: plan, prepare, test, move in waves, check the result, and keep a way back.
+This guide covers four migration types. The main example below is **OCI to Azure**. It uses a company-style process: discover, estimate cost, design, build, test, approve, move, and support.
 
-A network link only connects the old and new environments. A separate tool or method must copy the servers, application, and data.
+**Direction used here:** OCI is the source and Azure is the target. If the intended direction is Azure to OCI, change the source and target names throughout. For OCI to Azure, rollback means returning users to OCI; “fallback to Azure” would be the wrong direction.
+
+A network connection only lets systems communicate. A separate migration tool or method must copy each server, application, and database.
 
 ## People involved
 
-- **Application owner:** confirms the application works and approves the move.
-- **Cloud/network team:** prepares OCI, routes, firewalls, and connectivity.
-- **Database/data team:** copies data and checks that it matches.
-- **Security team:** checks access, encryption, and approvals.
-- **Change lead:** sets the migration date, informs users, and records the go/no-go decision.
+- **Application team:** prepares the application and checks that it works.
+- **Database team (DBA):** copies databases and checks the data.
+- **Cloud/network team:** builds Azure and OCI connectivity.
+- **Security team:** approves access, encryption, and data handling.
+- **QA team:** tests the system before users try it.
+- **Business owner:** accepts the system for business use.
+- **Change lead:** schedules the move and records the go/no-go decision.
 
-## Standard company migration steps
+## Company migration steps
 
-1. **Make an inventory.** List servers, applications, databases, data size, users, connections to other systems, owners, and support contacts.
-2. **Choose the move plan.** For each item, decide to move it as-is, make small changes, rebuild it, or retire it. Pick the tool that supports that item.
-3. **Set the limits.** Agree how much recent data could be lost, how long the service can be down, the planned migration date, and who can approve the move.
-4. **Prepare OCI.** Create the target network, servers, storage, database, user access, security rules, backups, alerts, and DNS entries. Check that OCI has the needed service, size, and capacity.
-5. **Connect the environments.** Set up and test the network path. Check routes, ports, speed, security, and backup path.
-6. **Copy the data once.** Make the first full copy while the original service stays in use.
-7. **Keep the copy current.** Use a supported tool to send later changes to OCI. Watch copy status, delay, errors, and capacity. Test OCI using safe test traffic; keep the original as the main copy.
-8. **Practice the move.** Do a test run with a low-risk application. Check users, data, security, speed, alerts, backups, and the steps to return to the old system.
-9. **Hold a go/no-go check.** The application, database, network, security, and business owners confirm they are ready. Stop if a required check fails.
-10. **Switch over.** Tell users about the change. Stop or pause updates on the old system if needed, send the last changes, check the data, start the OCI service, and switch the application address or DNS.
-11. **Watch the service.** Check logs, errors, user access, performance, and data for the agreed support period.
-12. **Close the move.** Keep the old system available until the new one is accepted and the rollback period ends. Then remove old access and resources with owner approval.
+1. **Discover:** list servers, applications, databases, data size, users, connections, owners, support contacts, and required downtime.
+2. **Check cost and get approval:** map each OCI service to an Azure option. Estimate compute, storage, network, licenses, support, migration tools, and the cost of running both clouds during the move. Get budget approval before building.
+3. **Agree recovery needs:** decide how long the service may be down and how much recent data the business could lose. Record the agreed limits and who can approve a change.
+4. **Design Azure:** design the landing zone, identity, security, logging, backup, DNS, and network. Use a hub-and-spoke network if the company needs shared network services and separate application networks. Check IP ranges do not overlap.
+5. **Build the target:** create and secure the Azure subscription, hub network, application spokes, test services, production services, backups, monitoring, and alerts.
+6. **Connect environments:** choose and test a private connection or VPN. Confirm routes, ports, DNS, speed, encryption, and backup path. Connect on-premises networks separately if the applications need them.
+7. **Copy and test in stages:** make an initial data copy, then send later changes with a supported tool while the source stays in use. Use approved masked or test data outside production.
+8. **Run a practice move:** rehearse the steps, timing, data checks, traffic switch, support roles, and return-to-source plan before production.
+9. **Hold go/no-go:** application, DBA, network, security, QA, and business owners confirm the checks pass. The change lead records the decision. Stop if any required check fails.
+10. **Move production:** pause updates on OCI if needed, send the final changes, check the data, start the Azure service, and switch the application address or DNS.
+11. **Support and close:** monitor the service with the teams and business users. Keep OCI available until Azure is accepted and the agreed return period ends. Remove old resources only after approval.
 
 ## Scenario 1 — Same cloud, same tenancy, different regions
 
-**Example:** OCI US Ashburn (`us-ashburn-1`) to OCI US Phoenix (`us-phoenix-1`). The reason may be user delay or a need to run closer to another service.
+**Example:** OCI US Ashburn (`us-ashburn-1`) to OCI US Phoenix (`us-phoenix-1`).
 
-**Network:** If the source and target VCNs need to talk privately, attach each VCN to a DRG (OCI network gateway) and connect the Remote Peering Connections (RPCs). Check that the tenancy is set up to use both regions. Add routes and allow only the required ports. The RPC connects the networks; it does not copy the application or data.
+**Network:** If the two VCNs need private traffic, attach each VCN to a DRG (OCI network gateway) and connect their Remote Peering Connections (RPCs). Confirm both regions are enabled for the tenancy, then add routes and allow only required ports. The connection does not copy the application or data.
 
 ### Steps
 
-1. Measure the current delay users experience. Find out whether the application, database, or both need to move.
-2. Check Phoenix capacity, service availability, IP ranges, and that the source and target network ranges do not overlap.
-3. Prepare the Phoenix VCN, DRG, servers, storage, database, access, security, backups, and monitoring.
-4. Set up RPCs only if the selected copy method or application needs private traffic between the VCNs. Confirm the link is connected and test the needed ports.
-5. Copy the application and data to Phoenix. Keep the Ashburn system in use and send changes to Phoenix using a supported copy method.
-6. Test the Phoenix application and compare important data with Ashburn. Measure user delay again. A private link cannot remove the physical distance between regions.
-7. At the approved change time, pause updates on Ashburn if needed, send the last changes, check the data, start Phoenix, and point users to it.
-8. If the checks fail, send users back to Ashburn. If users have already changed data in Phoenix, first make a safe plan to copy those changes back.
+1. Measure user delay and identify which application and database parts need to move.
+2. Check target-region service availability, capacity, and non-overlapping IP ranges.
+3. Build the target VCN, servers, storage, database, security, backup, and monitoring.
+4. Configure the RPC only if the migration method needs private VCN-to-VCN traffic; test routes and ports.
+5. Copy the data, send later changes, and test the application in the target region.
+6. At the approved change time, pause source updates if needed, send the last changes, check the data, and switch users to the target.
+7. If checks fail, return users to the source region. Reconcile any new data before switching back.
 
 ## Scenario 2 — Same cloud, different tenancies
 
-**Example:** Move between the Honda OCI and Hero OCI tenancies. Confirm which one is the source and which one is the target.
+**Example:** Move between Honda OCI and Hero OCI. Confirm which tenancy is the source and which is the target.
 
-**Network:** If private network access is needed, connect the DRGs with RPCs. The owners of both tenancies must approve and set up the required OCI access rules. Share the tenancy OCIDs and network details securely. Only allow the routes and ports needed for the move.
-
-### Steps
-
-1. Name the source and target tenancy, owners, regions, compartments, network ranges, application, database, and data owner.
-2. Confirm both tenancy owners approve the move, data handling, access, change date, and rollback plan.
-3. Prepare the target tenancy: user access, network, servers, storage, database, encryption keys, security rules, backups, and monitoring.
-4. Check that network ranges do not overlap. If private network traffic is needed, configure the approved cross-tenancy access rules and connect the RPCs.
-5. Test network access and confirm only approved ports and addresses can communicate.
-6. Copy the data once, then send later changes using a method supported across the two tenancies. Watch for errors and delay.
-7. Test the target application, user access, data, reports, backups, and alerts while the source is still the main service.
-8. At the change window, both tenancy owners join the go/no-go check. Pause source updates if needed, send the last changes, check them, start the target, and change DNS or the application address.
-9. Keep the source available during the agreed rollback period. Remove temporary access when it is no longer needed.
-
-## Scenario 3 — Move from another cloud to OCI
-
-**Example:** Move from a different cloud to OCI to reduce dependence on one provider. Fill in the source provider and regions before running this plan.
-
-**Network:** Use a private cloud-to-cloud connection only if the provider and region pair are supported. Other choices may include a network partner or a site-to-site VPN. Check the connection, cost, speed, and copy tool for the exact source and OCI regions.
+**Network:** If private traffic is needed, connect the DRGs with RPCs. Both tenancy owners must approve the connection and set the required OCI access policies. Share tenancy OCIDs and network details securely. Allow only the required routes and ports.
 
 ### Steps
 
-1. List source cloud accounts, services, servers, databases, data size, data change rate, connections, licenses, costs, and service features in use.
-2. Match each source service to an OCI service. Mark anything that needs code or configuration changes.
-3. Choose a supported way to copy each server, database, and file set. Estimate the first copy time, daily changes, network speed, and transfer costs.
-4. Build the OCI target and set up the approved network connection. Test routes, ports, security, speed, and backup connection.
-5. Copy a test application and data set. Check that it works and that its data matches the source.
-6. Move applications in small groups. Keep sending changes to OCI and watch for delays or errors.
-7. For each group, get owner approval, pause updates if needed, send the last changes, check the data, start OCI, and point users to the new service.
-8. If a group fails its checks, return users to the source using the tested recovery steps. Keep the old service until the target is accepted.
+1. Name the source and target tenancy, owners, regions, compartments, application, database, data owner, and IP ranges.
+2. Get approval from both tenancy owners for the data move, access, date, and return plan.
+3. Prepare the target tenancy, network, servers, database, encryption keys, security, backup, and monitoring.
+4. Check that IP ranges do not overlap. If needed, configure the approved access policies and RPCs in both tenancies.
+5. Test that only approved systems and ports can communicate.
+6. Copy data and later changes using a method supported across the tenancies. Test the application and compare important data.
+7. At cutover, both tenancy owners join the go/no-go check. Send final changes, check the data, start the target, and change DNS or the application address.
+8. Keep the source available until the target is accepted. Remove temporary access after the move.
 
-## Scenario 4 — Move from on-premises to OCI
+## Scenario 3 — OCI to Azure (inter-cloud)
+
+**Example:** Move an OCI application to Azure to reduce dependence on one cloud provider.
+
+**Network:** For supported region pairs, OCI Interconnect for Azure uses OCI FastConnect and Azure ExpressRoute. Check that the exact region pair is supported and that VCN and VNet IP ranges do not overlap. If it is not available, assess a network provider or VPN. Connect on-premises to Azure or OCI only if application dependencies require it; these are separate network paths.
+
+### Project phases
+
+#### 1. Discovery and cost approval
+
+1. List OCI servers, databases, storage, application links, users, data size, data change rate, licenses, and support requirements.
+2. Match each OCI service to an Azure service. Record changes needed for the operating system, database, application, identity, and monitoring.
+3. Estimate Azure compute, storage, network, licenses, support, migration tooling, and the cost of running OCI and Azure at the same time.
+4. Get the application, security, finance, and business owners to approve the design and budget.
+
+#### 2. Architecture and landing zone
+
+1. Design the Azure subscription and landing zone: user access, security rules, policies, logging, backup, monitoring, and support ownership.
+2. Design the hub network and application spoke network(s). Plan address ranges, routes, DNS, firewall rules, and connections to on-premises systems.
+3. Write down how long the application can be unavailable, how much data could be lost, and how the team will recover.
+4. Review and approve the design before building.
+
+#### 3. Build and connect
+
+1. Build the Azure landing zone, hub network, and application networks.
+2. Create development, test, QA, UAT, and production resources in the planned order.
+3. Set up the OCI-to-Azure connection using supported FastConnect and ExpressRoute regions, or the approved alternative.
+4. Test routes, DNS, required ports, speed, security, and backup connectivity. Test on-premises access separately if needed.
+
+#### 4. Dev and test
+
+1. The application and DBA teams deploy the application and database to the development/test environment.
+2. Copy approved test data. Mask private or customer data before using it outside production.
+3. Test sign-in, application functions, database queries, integrations, backups, alerts, and basic performance.
+4. Fix issues before moving to QA.
+
+#### 5. QA
+
+1. The application and DBA teams refresh the QA data and prepare a test version of the application.
+2. QA tests the main user journeys, reports, failures, security, and performance.
+3. Record defects, fix them, and repeat the failed tests. QA signs off when required tests pass.
+
+#### 6. UAT
+
+1. Refresh UAT with business-approved data and deploy the release candidate.
+2. Business users run their normal tasks and confirm results, reports, access, and integrations.
+3. Record business approval. Do not schedule production cutover until UAT passes.
+
+#### 7. Production readiness
+
+1. Build the production application and database in Azure with approved size, access, security, backup, monitoring, and support.
+2. Take and verify backups of the OCI source. Confirm the migration copy is healthy and the Azure target is ready.
+3. Rehearse the production steps and the return-to-OCI plan. Tell users and support teams about the change window.
+4. Confirm the final data check, DNS/traffic change, owners, and stop conditions.
+
+#### 8. Cutover day
+
+1. The change lead starts the call and confirms all owners are present.
+2. Check the go/no-go list. Stop if a required owner is missing, a backup failed, the data copy has errors, or a key test failed.
+3. Pause writes on OCI if required. Send the last data changes to Azure and confirm the copy is complete.
+4. The DBA checks key records and application teams run agreed smoke tests.
+5. The change lead gets business approval, starts the Azure production service, and switches DNS or user traffic to Azure.
+6. Watch errors, user access, database health, and performance with all support teams.
+
+#### 9. Return to OCI if needed
+
+For this OCI-to-Azure plan, **the fallback is OCI**. If Azure fails agreed checks, stop the cutover or point users back to OCI. If users have already changed data in Azure, agree how to copy or reconcile those changes before reopening OCI for writes. Do not allow both systems to accept writes at the same time.
+
+#### 10. Close the move
+
+After business acceptance and the agreed support period, remove temporary network access, stop unused migration tools, and retire OCI resources only after data retention and owner approval.
+
+## Scenario 4 — On-premises to cloud
 
 **Example:** Replace old servers, upgrade applications, and size CPU, memory, storage, and possible GPU needs.
 
@@ -87,37 +143,25 @@ A network link only connects the old and new environments. A separate tool or me
 
 ### Steps
 
-1. List each server, age, CPU and memory use, storage, network use, operating system, application version, database, owner, and connections to other systems.
-2. Decide whether to move each application as-is, upgrade it, rebuild it, replace it, or retire it. Record required downtime and support needs.
-3. For GPU applications, check the GPU model, memory, software drivers, OCI region capacity, and quota before choosing the target size.
-4. Build the OCI network and target servers, storage, database, access, security, backups, monitoring, and recovery plan. Check for overlapping network ranges.
-5. Set up FastConnect or VPN. Test routes, ports, speed, security, and backup path from a test server.
-6. Copy the application and data to OCI, then send later changes with a supported copy tool. Test application upgrades and connections while the old service stays in use.
-7. Practice the change with a low-risk server. Confirm users can sign in, data is correct, backups work, alerts are healthy, and the rollback steps work.
-8. At the approved change time, pause updates on the old system if needed, send the last changes, check the data, start OCI, and point users to OCI.
-9. Watch the service with the application team. Keep the old server available until OCI is accepted and the rollback period ends.
+1. List servers, age, CPU/memory use, storage, network use, operating system, application/database versions, owners, and dependencies.
+2. Decide whether to move, upgrade, rebuild, replace, or retire each application. For GPU needs, check model, memory, drivers, region capacity, and quota.
+3. Build the target network, servers, storage, database, access, security, backups, monitoring, and recovery plan. Check for overlapping IP ranges.
+4. Set up FastConnect or VPN and test routes, ports, speed, security, and backup path.
+5. Copy the application and data to the cloud. Test with a low-risk server before moving a group of production servers.
+6. At cutover, send the last changes, check the data, start the target, and point users to it.
+7. Keep the old system until the target is accepted and the return period ends.
 
-## Before the change: go/no-go checklist
+## Go/no-go checklist
 
-- [ ] The application and data owners are named.
-- [ ] The target is ready and the test move passed.
-- [ ] Data copy is healthy; there are no unresolved copy errors.
-- [ ] Users have been told when the change will happen.
-- [ ] The steps to pause updates and switch to OCI are written down.
-- [ ] The checks to approve the new service are clear.
-- [ ] The team knows when to stop and how to return to the old service.
-- [ ] The change lead records the go/no-go decision.
+- [ ] Budget and design are approved.
+- [ ] Target environment and network tests pass.
+- [ ] Dev/test, QA, and UAT checks are complete and signed off.
+- [ ] Production backup and data copy are healthy.
+- [ ] Application, DBA, network, security, QA, business, and change owners are ready.
+- [ ] Cutover steps, stop conditions, and return-to-source steps are clear.
+- [ ] Business owner gives the go decision.
 
-## After the change
+## Details to confirm
 
-- [ ] Application owners confirm users and key functions work.
-- [ ] Database/data owners confirm important records and reports match.
-- [ ] Network and security teams confirm routes, access, and alerts are healthy.
-- [ ] Support watches the service during the agreed period.
-- [ ] The old service is removed only after approval and the rollback period ends.
-
-## Details to fill in for this lab
-
-- Scenario 2: confirm whether Honda or Hero is the source.
-- Scenario 3: name the source cloud and both cloud regions.
-- All scenarios: name the application/data, copy method, network ranges, allowed ports, change owner, change date, acceptable downtime, and rollback steps.
+- This page assumes OCI is the source and Azure is the target. If the tutor intended Azure to OCI, reverse the direction and rollback destination.
+- Confirm Azure and OCI regions, supported connection option, source/target IP ranges, application/database type, copy tool, change window, allowed downtime, and data-loss limit.
