@@ -409,9 +409,9 @@ IPv4   redundancy | Configuration   match
 
 <img width="960" height="716" alt="step 6 2" src="https://github.com/user-attachments/assets/75fc236b-7031-4e53-bd31-27e664798540" />
 
-<img width="958" height="1461" alt="step 6 3" src="https://github.com/user-attachments/assets/b14870df-9669-4cf0-ad3e-f9723a11233a" />
-
 <img width="1920" height="2759" alt="new step 6 4" src="https://github.com/user-attachments/assets/42e884af-f1ed-47ab-ac77-2480223fed43" />
+
+<img width="1920" height="715" alt="step 6 4" src="https://github.com/user-attachments/assets/9217996c-92e4-447d-97d9-4a47058469d8" />
 
 <img width="1842" height="770" alt="step 6 5" src="https://github.com/user-attachments/assets/7a7be718-b95b-4684-8ed2-5a95f104905f" />
 
@@ -623,9 +623,7 @@ relevant **DRG route** is active before performing **end-to-end connectivity tes
 
 <img width="1539" height="1185" alt="hub drg rt 3" src="https://github.com/user-attachments/assets/c0d4bb2b-88a5-4890-91e7-32b113d646c3" />
 
-# Step 10: Verify End-to-End Co
-<img width="1836" height="1015" alt="hub drg rt" src="https://github.com/user-attachments/assets/468631f7-5ecf-4092-8bc0-218bc7d790bb" />
-nnectivity Between Azure and OCI
+# Step 10: Verify End-to-End Connectivity Between Azure and OCI
 
 **Objective:** To verify private network connectivity between Microsoft Azure and Oracle Cloud Infrastructure (OCI) using **ICMP ping tests and Telnet**.
 
