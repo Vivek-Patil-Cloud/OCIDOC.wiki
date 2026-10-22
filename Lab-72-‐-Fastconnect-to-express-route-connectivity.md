@@ -213,6 +213,13 @@ SKU | Local
 
 5.	Navigate to **Hybrid connectivity → ExpressRoute circuits** and refresh the list to verify the circuit.
 
+After creating the **Azure ExpressRoute Circuit**, copy the generated **Service Key** from the circuit overview page.
+
+
+The **Service Key** is required when configuring the **OCI FastConnect Virtual Circuit**. It is used to associate the OCI FastConnect connection with the Azure ExpressRoute circuit.
+
+**Important Note:** Keep the **Service Key** available, as it is required during the OCI FastConnect configuration process.
+
 
 <img width="1920" height="878" alt="step 4" src="https://github.com/user-attachments/assets/64aa34ff-3e24-4118-81eb-71f4a7921b0d" />
 
@@ -221,6 +228,9 @@ SKU | Local
 <img width="960" height="847" alt="step 4 2" src="https://github.com/user-attachments/assets/092a38e8-3435-4517-823f-af5b3b04359a" />
 
 <img width="960" height="502" alt="step 4 3" src="https://github.com/user-attachments/assets/723bb40f-1efe-4c7d-90fe-db6fb5415c9a" />
+
+<img width="960" height="439" alt="new sc exprss route circuit" src="https://github.com/user-attachments/assets/f9e1ae7a-b708-4d4f-a52e-f991d27d4ee7" />
+
 
 # Step 5: Create an Azure Virtual Machine
 
@@ -401,7 +411,7 @@ IPv4   redundancy | Configuration   match
 
 <img width="958" height="1461" alt="step 6 3" src="https://github.com/user-attachments/assets/b14870df-9669-4cf0-ad3e-f9723a11233a" />
 
-<img width="1920" height="715" alt="step 6 4" src="https://github.com/user-attachments/assets/77fa8bb3-0bc8-4657-854d-4d0294a02f15" />
+<img width="1920" height="2759" alt="new step 6 4" src="https://github.com/user-attachments/assets/42e884af-f1ed-47ab-ac77-2480223fed43" />
 
 <img width="1842" height="770" alt="step 6 5" src="https://github.com/user-attachments/assets/7a7be718-b95b-4684-8ed2-5a95f104905f" />
 
@@ -569,17 +579,57 @@ Route Type | Static
 
 <img width="1920" height="878" alt="step 8 2" src="https://github.com/user-attachments/assets/21b37371-4e93-49bc-b4fb-1e327737d9d1" />
 
-<img width="1835" height="1192" alt="step 8 3" src="https://github.com/user-attachments/assets/e6f7ab88-e2e1-4a19-9006-9f7cc7a011da" />
+<img width="1839" height="1287" alt="image" src="https://github.com/user-attachments/assets/00a3f4e7-3a2f-4241-9576-58422a6e0a89" />
 
 <img width="1842" height="1154" alt="step 8 4" src="https://github.com/user-attachments/assets/b87347e7-a80a-4353-b0ef-a401d385f7c2" />
 
 
 
-# Step 9: Verify End-to-End Connectivity Between Azure and OCI
+# Step 9: Verify Azure and OCI Routing Configuration
 
-**Objective:** To verify private network connectivity between Microsoft Azure and Oracle Cloud Infrastructure (OCI) using **ICMP ping tests**.
+After configuring **Azure ExpressRoute** and **OCI FastConnect**, we verify the **routing information** on both cloud platforms.
 
-## **Step 9.1: Verify Azure VM Access**
+## 9.1 Azure ExpressRoute Route Table
+
+
+The **Azure ExpressRoute Primary and Secondary Route Tables** display the network prefixes learned through **private peering**.
+
+The route tables include the **destination network**, **next-hop IP address**, **LocPrf**, **Weight**, and **AS Path**.
+
+These details help verify that Azure is learning the expected **OCI network routes** through ExpressRoute.
+
+## 9.2 OCI DRG Route Table
+
+In OCI, we verify the **DRG Route Table** associated with **VCN attachments** and review its **route rules**.
+
+The route rules display the **destination network**, **next-hop attachment type**, **attachment name**, and **route status**.
+
+The route **172.16.0.0/16** is shown as an **Active dynamic route** through the **FastConnect virtual circuit attachment oci_azure_fs**.
+
+**Conclusion**
+
+Verifying the **routing information** on Azure and OCI helps confirm that the expected **network prefixes** are being learned and that the 
+relevant **DRG route** is active before performing **end-to-end connectivity tests**.
+
+<img width="1920" height="878" alt="azure rt path" src="https://github.com/user-attachments/assets/7c13ee21-9d7a-4914-806a-adc36dc6da73" />
+
+<img width="1920" height="878" alt="azure rt" src="https://github.com/user-attachments/assets/14ffd235-897d-44d0-8120-9819279d5f24" />
+
+<img width="1920" height="878" alt="azure rt secondary" src="https://github.com/user-attachments/assets/9d3fd354-479e-474d-914d-c995d779e59f" />
+
+<img width="1836" height="1015" alt="hub drg rt" src="https://github.com/user-attachments/assets/d8ae278d-aea8-478e-a1bd-a78ecba4f4d3" />
+
+<img width="1839" height="641" alt="hub drg rt 2" src="https://github.com/user-attachments/assets/cdaebbb1-5a89-496b-a23b-5c3602f25bb8" />
+
+<img width="1539" height="1185" alt="hub drg rt 3" src="https://github.com/user-attachments/assets/c0d4bb2b-88a5-4890-91e7-32b113d646c3" />
+
+# Step 10: Verify End-to-End Co
+<img width="1836" height="1015" alt="hub drg rt" src="https://github.com/user-attachments/assets/468631f7-5ecf-4092-8bc0-218bc7d790bb" />
+nnectivity Between Azure and OCI
+
+**Objective:** To verify private network connectivity between Microsoft Azure and Oracle Cloud Infrastructure (OCI) using **ICMP ping tests and Telnet**.
+
+## 10.1 Azure-to-OCI Connectivity Testing
 
 1.	Open the **Azure Portal**.
 
@@ -589,50 +639,70 @@ Route Type | Static
 
 4.	Click **Connect** to open the terminal.
 
-5.	Execute the following command to test connectivity to the **OCI private IP address**.
+
+**Test 1: Ping Connectivity**
+
+Execute the following command to test connectivity to the OCI Compute Instance.
 
 ```
 ping 10.0.0.70
 ```
 
-**Observation:**
+**Expected Result:** The Azure VM should receive ping replies from the OCI Compute Instance if ICMP traffic is allowed.
 
-•	The Azure VM received replies from 10.0.0.70.
+**Test 2: Telnet Connectivity**
 
-•	4 packets were transmitted and 4 packets were received.
 
-•	**Packet loss was 0%.**
+To test TCP connectivity, execute:
 
-**Result:** Connectivity from Azure to the OCI private IP address was successful.
+```
+telnet 10.0.0.70 22
+```
 
-## **Step 9.2: Verify OCI-to-Azure Connectivity**
+This command tests whether TCP port 22 (SSH) is reachable on the OCI Compute Instance.
+
+**Expected Result:** If the port is reachable and the service is listening, Telnet should establish a connection.
+
+If the connection fails, verify the OCI security list, NSG (if configured), route tables, and whether the SSH service is listening on the target 
+instance.
+
+
+## 10.2 OCI-to-Azure Connectivity Testing
 
 1.	Connect to the **OCI instance** or the configured **bastion server**.
 
 2.	Open the terminal.
 
-3.	Execute the following command to test connectivity to the **Azure private IP address**.
+**Test 1: Ping Connectivity**
+
+Execute the following command to test connectivity to the Azure Virtual Machine.
 
 ```
 ping 172.16.0.4
 ```
 
-**Observation:**
+**Expected Result:** The OCI server should receive ping replies from the Azure VM if ICMP traffic is allowed.
 
-•	The OCI-side server received replies from 172.16.0.4.
+**Test 2: Telnet Connectivity**
 
-•	5 packets were transmitted and 5 packets were received.
+To test TCP connectivity, execute:
 
-•	**Packet loss was 0%.**
+```
+telnet 172.16.0.4 22
+```
 
-**Result:**
+This command tests whether TCP port 22 (SSH) is reachable on the Azure VM.
 
-The ping tests were successful in both directions. This confirms that the tested Azure and OCI private IP addresses can communicate over the 
-configured network path, with no packet loss observed during these tests.
+**Expected Result:** If the port is reachable and the SSH service is listening, Telnet should establish a connection.
 
-**Note:** Successful ping tests confirm IP reachability between the tested endpoints. To validate the complete **ExpressRoute–FastConnect setup**, 
-also verify the **Azure connection status**, **OCI IPv4 BGP state**, and the **advertised and learned routes**.
+If the connection fails, verify the Azure NSG, OS firewall, route tables, and SSH service status.
 
+**Conclusion:** Ping is used to test ICMP reachability, while Telnet is used to test TCP connectivity to a specific port.
+
+Successful tests in both directions help verify that the required network paths and security rules are configured correctly.
+
+**Note:** Telnet testing on port 22 checks TCP reachability; it does not verify successful SSH authentication. If Telnet is unavailable on either 
+server, install it if permitted or use an alternative such as nc -vz <IP_ADDRESS> 22.
 
 
 <img width="960" height="952" alt="step 9" src="https://github.com/user-attachments/assets/484a801d-e79e-4ecf-b8e2-b795ae94006f" />
@@ -641,7 +711,11 @@ also verify the **Azure connection status**, **OCI IPv4 BGP state**, and the **a
 
 <img width="1279" height="298" alt="step 9 2" src="https://github.com/user-attachments/assets/df52f90a-9e4e-4e6e-95f2-f7d24904086c" />
 
+<img width="1920" height="394" alt="telnet verification" src="https://github.com/user-attachments/assets/4162f9f9-566b-44f2-a29f-04431e7bb156" />
+
 <img width="811" height="379" alt="step 9 3" src="https://github.com/user-attachments/assets/64936e17-d1be-40b9-92b6-1bcd8473340c" />
+
+<img width="817" height="235" alt="telnet verification oci" src="https://github.com/user-attachments/assets/8d9061dc-3fc2-46d8-845a-af615f3488ff" />
 
 
 <details>
