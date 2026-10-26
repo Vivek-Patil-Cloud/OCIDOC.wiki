@@ -6,13 +6,13 @@ An Alarm continuously evaluates metrics (CPU, memory, network, etc.) over a time
 
 Alarm Use Cases (Performance Monitoring)
 
-CPU utilization high
+* CPU utilization high
 
-Memory usage spike
+* Memory usage spike
 
-Disk usage high
+* Disk usage high
 
-Network traffic abnormal
+* Network traffic abnormal
 
 Focus: Health & Performance
 
