@@ -365,7 +365,7 @@ A profile can define:
 
 OSMH supports different profile types such as:
 
-** *Software Source Profile** 
+* **Software Source Profile** 
 
 * **Group Profile** 
 
