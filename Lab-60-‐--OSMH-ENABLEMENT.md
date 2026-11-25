@@ -1,4 +1,4 @@
-# OCI OS Management Hub — Complete Theory
+# OCI OS Management Hub
 
 ## 1. Overview
 
