@@ -40,7 +40,7 @@ Software sources control **what software content is available to an instance**.
 
 **Main types**
 
-** *Vendor Software Source** — Content provided by the OS vendor. 
+* **Vendor Software Source** — Content provided by the OS vendor. 
 
 * **Third-Party Software Source** — Repository provided by an independent software or hardware vendor. 
 
