@@ -606,7 +606,7 @@ oci --version
 
 ## Step 7: Test Vault Access Using Instance Principal
 
-The **Compute Instance** should use** Instance Principal authentication**. **No ** **OCI user API key** is required for this test.
+The **Compute Instance** should use **Instance Principal authentication**. **No OCI user API key** is required for this test.
 
 ```
 oci secrets secret-bundle get --secret-id "<SECRET_OCID>" --auth instance_principal
