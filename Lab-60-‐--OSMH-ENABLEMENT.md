@@ -186,9 +186,7 @@ Development, Test, and Production.
 
 ## 6. Instances
 
-An **Instance** in OSMH is an OS installation that has registered with the service. It can be an OCI Compute instance, supported on-premises 
-
-server, or supported third-party cloud instance. 
+An **Instance** in OSMH is an OS installation that has registered with the service. It can be an OCI Compute instance, supported on-premises server, or supported third-party cloud instance. 
 
 After registration, OSMH can collect information such as:
 
